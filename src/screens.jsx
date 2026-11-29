@@ -58,7 +58,7 @@ function projectType(tp, id) {
    HOME — matches the reference image
    ===================================================================== */
 /* One home shot: a stack of the project's images, cross-fading through the
-   2nd and 3rd while hovered and settling back on the 1st on leave. */
+   rest in turn while hovered and settling back on the 1st on leave. */
 const HOVER_HOLD_MS = 1150; // long enough to actually take each image in
 
 /* Each shot ships as a width ladder so a phone never pulls the desktop file.
@@ -126,9 +126,10 @@ const REEL_FRAMES = [
   ...Object.keys(SHOT_WIDTHS).map((n) => ({ src: shotSrc(n), srcSet: shotSrcSet(n) }))
 ];
 
-/* Motion pieces. They open the reel (ONAMI, then IAIA), always in colour and
-   always played to the end, before the shuffled photos take over. They are
-   served exactly as exported; the poster is their first frame, so nothing
+/* Motion pieces. They open the reel (ONAMI, IAIA, Can Soler), always in colour and
+   always played to the end, before the shuffled photos take over. The
+   exports are re-encoded to standard-range BT.709 (they come out full-range,
+   which Chrome over-saturates); the poster is their first frame, so nothing
    jumps when playback starts. */
 const VIDEO_ONAMI = {
   video: "/assets/video/onami-values-wordmark-desktop.mp4",
@@ -138,10 +139,14 @@ const VIDEO_IAIA = {
   video: "/assets/video/iaia-brand-intro-portfolio.mp4",
   poster: "/assets/video/iaia-brand-intro-portfolio-poster.webp"
 };
-const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA];
+const VIDEO_CAN_SOLER = {
+  video: "/assets/video/cansoler-logo-llena-desktop.mp4",
+  poster: "/assets/video/cansoler-logo-llena-desktop-poster.webp"
+};
+const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA, VIDEO_CAN_SOLER];
 
-/* Reduced motion drops the fast photo cuts but keeps the two videos, which
-   simply alternate. */
+/* Reduced motion drops the fast photo cuts but keeps the videos, which
+   simply take turns. */
 function buildReel() {
   if (mq("(prefers-reduced-motion: reduce)")) return REEL_VIDEOS.map((f) => ({ ...f }));
   const photos = REEL_FRAMES.slice();
@@ -323,7 +328,7 @@ function ShotVideo({ frame, label, className }) {
 function HomeShot({ frames, caseId, name, openCase }) {
   const { tp } = useLang();
   const [active, setActive] = React.useState(0);
-  // Frames 2 and 3 only ever show on hover, so a touch device — which can
+  // Frames after the 1st only ever show on hover, so a touch device — which can
   // never trigger the rotation — is not made to download them. Resolved after
   // mount so the first paint is never held up by a media query.
   const [rotates, setRotates] = React.useState(false);
@@ -345,7 +350,7 @@ function HomeShot({ frames, caseId, name, openCase }) {
     stop();
     setActive(1); // 2nd
     timer.current = setInterval(
-      () => setActive((i) => (i + 1) % shown.length), // 3rd, then 1st, looping
+      () => setActive((i) => (i + 1) % shown.length), // on through the rest, then the 1st, looping
       HOVER_HOLD_MS);
 
   };
@@ -473,7 +478,7 @@ function HomeScreen({ setScreen, openCase }) {
           caseId="can-soler"
           name="Can Soler"
           openCase={openCase}
-          frames={["home-can-soler-1", "home-can-soler-2", "home-can-soler-3"]} />
+          frames={[VIDEO_CAN_SOLER, "home-can-soler-1", "home-can-soler-2", "home-can-soler-3"]} />
 
         <HomeShot
           caseId="iaia"
