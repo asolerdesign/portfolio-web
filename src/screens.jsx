@@ -135,8 +135,8 @@ const VIDEO_ONAMI = {
   poster: "/assets/video/onami-values-wordmark-desktop-poster.webp"
 };
 const VIDEO_IAIA = {
-  video: "/assets/video/iaia-desde-dentro-desktop.mp4",
-  poster: "/assets/video/iaia-desde-dentro-desktop-poster.webp"
+  video: "/assets/video/iaia-brand-intro-portfolio.mp4",
+  poster: "/assets/video/iaia-brand-intro-portfolio-poster.webp"
 };
 const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA];
 
