@@ -1,7 +1,7 @@
 /* Alberto Soler — components. */
 
 import React, { useState, useEffect } from "react";
-import { useLang } from "./i18n.jsx";
+import { useLang, LANGS, LANG_LABELS } from "./i18n.jsx";
 
 /* ---------------- icons (minimal) ----------------------------------- */
 const I = {
@@ -79,14 +79,21 @@ function TopNav({ screen, setScreen }) {
             {link("about", t("NAV.about"))}
             {link("contact", t("NAV.contact"))}
           </div>
-          <button className="nav-lang" type="button" aria-label={t("A11Y.lang")}
-            onClick={() => setLang(lang === "en" ? "es" : "en")}>
+          <div className="nav-lang" role="group" aria-label={t("A11Y.lang")}>
             <span className="lang-paren">(</span>
-            <span className={lang === "en" ? "lang-on" : "lang-off"}>ENG</span>
-            <span className="lang-sep">/</span>
-            <span className={lang === "es" ? "lang-on" : "lang-off"}>ESP</span>
+            {LANGS.map((code, i) =>
+            <React.Fragment key={code}>
+                {i > 0 && <span className="lang-sep">/</span>}
+                <button type="button" lang={code}
+                className={lang === code ? "lang-on" : "lang-off"}
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}>
+                  {LANG_LABELS[code]}
+                </button>
+              </React.Fragment>
+            )}
             <span className="lang-paren">)</span>
-          </button>
+          </div>
         </div>
         <div className="nav-toggle-wrap">
           <button

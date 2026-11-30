@@ -544,13 +544,13 @@ function WorkGrid({ items, openCase, comingSoon }) {
 
         {/* Placeholder for an unannounced project: no link, no case study. */}
         {comingSoon ?
-        <article className="work-card work-card-soon" aria-label="Coming soon">
+        <article className="work-card work-card-soon" aria-label={t("WORK.coming_soon")}>
             <div className="work-card-caption" aria-hidden="true">
               <h3 className="work-card-name">&nbsp;</h3>
               <p className="work-card-type">&nbsp;</p>
             </div>
             <div className="work-card-image">
-              <span className="work-card-soon-label">Coming soon</span>
+              <span className="work-card-soon-label">{t("WORK.coming_soon")}</span>
             </div>
           </article> :
         null}

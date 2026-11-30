@@ -139,27 +139,32 @@ body.show-grid .grid-overlay { display: block; }
 }
 .nav-link:hover, .nav-link.active { color: var(--black); }
 
-/* language toggle (ESP/ENG) — visual only for now */
+/* language selector (ENG / ESP / CAT) — each label is its own button */
 .nav-lang {
   font-family: inherit;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
   line-height: 1;
   display: inline-flex;
   align-items: baseline;
   gap: 3px;
   white-space: nowrap;
 }
-.nav-lang .lang-on  { color: var(--black); }
+.nav-lang button {
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.nav-lang .lang-on  { color: var(--black); cursor: default; }
 .nav-lang .lang-off { color: var(--gray); transition: color 160ms; }
 .nav-lang .lang-sep { color: var(--gray); }
 .nav-lang .lang-paren { color: var(--black); }
-.nav-lang:hover .lang-off { color: var(--black); }
+.nav-lang .lang-off:hover { color: var(--black); }
 
 /* mobile nav */
 .nav-toggle {

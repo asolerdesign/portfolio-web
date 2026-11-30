@@ -1,12 +1,15 @@
-/* Bilingual (EN/ES) strings + language context for the portfolio.
+/* Trilingual (EN/ES/CA) strings + language context for the portfolio.
    Default language is English; the choice persists in localStorage and the
-   nav's (ENG / ESP) toggle switches it. t(key, vars) resolves a UI string;
+   nav's (ENG / ESP / CAT) selector switches it. t(key, vars) resolves a UI string;
    tp(work, field) resolves a per-project field (falls back to the English
    value already stored on the WORKS entry). */
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-export const LANGS = ["en", "es"];
+export const LANGS = ["en", "es", "ca"];
+
+// Labels shown in the nav selector, in display order.
+export const LANG_LABELS = { en: "ENG", es: "ESP", ca: "CAT" };
 
 /* ---------------- Fixed UI strings ---------------------------------- */
 export const STRINGS = {
@@ -24,6 +27,7 @@ export const STRINGS = {
     "HOME.disciplines": "Brand Strategy\nVisual Identity\nArt direction\nPackaging\nCreative AI",
     // Work
     "WORK.section_title": "Brand Identity",
+    "WORK.coming_soon": "Coming soon",
     "BC.home": "home",
     "BC.work": "work",
     "BC.about": "about",
@@ -69,7 +73,7 @@ export const STRINGS = {
     "FOOTER.about": "about",
     "FOOTER.contact": "contact",
     "FOOTER.copyright": "© 2026 Alberto Soler · Montgat, Barcelona",
-    "FOOTER.lang_note": "EN · ES",
+    "FOOTER.lang_note": "EN · ES · CA",
     "FOOTER.legal": "Legal Notice",
     "FOOTER.privacy": "Privacy Policy",
     // Legal notice
@@ -144,6 +148,7 @@ export const STRINGS = {
     "HOME.disciplines": "Estrategia de Marca\nIdentidad Visual\nDirección de Arte\nPackaging\nIA Creativa",
     // Work
     "WORK.section_title": "Identidad de Marca",
+    "WORK.coming_soon": "Próximamente",
     "BC.home": "home",
     "BC.work": "proyectos",
     "BC.about": "sobre mí",
@@ -189,7 +194,7 @@ export const STRINGS = {
     "FOOTER.about": "sobre mí",
     "FOOTER.contact": "contacto",
     "FOOTER.copyright": "© 2026 Alberto Soler · Montgat, Barcelona",
-    "FOOTER.lang_note": "EN · ES",
+    "FOOTER.lang_note": "EN · ES · CA",
     "FOOTER.legal": "Aviso Legal",
     "FOOTER.privacy": "Política de Privacidad",
     // Aviso legal
@@ -250,23 +255,154 @@ export const STRINGS = {
     "IMG.case_main": "Suelta una imagen de {name}",
     "IMG.gallery": "{name} · imagen {n}",
   },
+  ca: {
+    // Nav
+    "NAV.work": "Projectes",
+    "NAV.about": "Sobre Mi",
+    "NAV.contact": "Contacte",
+    // Home
+    "HOME.manifesto": "Tota idea cobra vida quan el seu concepte impacta en cada detall.",
+    "HOME.title": "Disseny Gràfic\n& Comunicació Visual",
+    "HOME.based": "Ubicat a Barcelona.",
+    "HOME.intro": "Dedicat a la creació d'identitats visuals,\ndirecció d'art i experiències digitals.",
+    "HOME.meta_label": "Disciplines,\ndisponible per treballar,\n2026.",
+    "HOME.disciplines": "Estratègia de Marca\nIdentitat Visual\nDirecció d'Art\nPackaging\nIA Creativa",
+    // Work
+    "WORK.section_title": "Identitat de Marca",
+    "WORK.coming_soon": "Properament",
+    "BC.home": "home",
+    "BC.work": "projectes",
+    "BC.about": "sobre mi",
+    "BC.contact": "contacte",
+    // Case study labels
+    "CASE.back": "Projectes",
+    "CASE.details_head": "Detalls",
+    "CASE.k_services": "Serveis",
+    "CASE.k_industry": "Indústria",
+    "CASE.k_type": "Projecte",
+    "CASE.type_default": "Col·laboració amb Estudi Santamaria",
+    // About
+    "ABOUT.title": "Com a humà, com a dissenyador.",
+    "ABOUT.p1": "Hola, soc l'Alberto Soler, dissenyador establert a Barcelona a la recerca de l'excel·lència i la millora constant. Estic especialitzat en estratègia de marca, comunicació visual, packaging i disseny d'interfícies.",
+    "ABOUT.p2": "Com a persona, m'agrada descriure'm com algú sensible i emocional; per això, la meva rutina de treball es basa a escoltar, comprendre i reflexionar. Crec fermament que tota decisió de disseny parteix d'una comprensió correcta del problema i de la recerca d'una solució ferma.",
+    "ABOUT.p3": "Com a dissenyador, em considero un guia que dirigeix els projectes parant especial atenció als meus clients, comprenent les seves necessitats i traduint-les en resultats creatius i eficaços.",
+    "ABOUT.p4": "El meu creixent interès pel disseny suís, la sostenibilitat i el disseny conscient ha marcat la manera com enfoco la meva feina. M'ha ensenyat a considerar el disseny no només com una forma de comunicació visual, sinó com una eina universal capaç d'impulsar un canvi positiu i generar un impacte durador.",
+    "ABOUT.h2": "Sobre Mi.",
+    "ABOUT.p5": "Fora de l'estudi, la vida inspira la meva feina. Vaig créixer entre Badalona i Montgat, a prop de la costa, i la major part del que m'apassiona —el menjar, la música, la tipografia, el disseny dels rètols de les botigues— va sorgir de coses que em cridaven l'atenció mentre passejava. Continuo recopilant aquests detalls de manera obsessiva.",
+    "ABOUT.cta": "Comença una conversa.",
+    // Contact
+    "CONTACT.intro": "Omple el formulari que trobaràs a continuació o envia'm un missatge directament per correu electrònic o a través de les xarxes socials.",
+    "CONTACT.ch_linkedin": "LinkedIn",
+    // Form
+    "FORM.label_name": "El teu nom",
+    "FORM.ph_name": "Aina Garcia",
+    "FORM.label_email": "Email",
+    "FORM.ph_email": "hello@example.com",
+    "FORM.label_message": "Explica'm el teu projecte",
+    "FORM.ph_message": "Què fas, què necessites, quin és el timing.",
+    "FORM.attach": "Adjunta fitxers",
+    "FORM.send": "Enviar",
+    "FORM.sending": "Enviant…",
+    "FORM.success_word": "Entès",
+    "FORM.success_body": "El teu missatge ja és en camí. Ho llegeixo tot personalment i responc en un termini de dos dies laborables, ja sigui amb algunes preguntes aclaridores o proposant una primera data per a la conversa. Moltes gràcies per contactar amb mi.",
+    "FORM.error_title": "No hem pogut enviar el teu missatge, torna-ho a provar.",
+    "FORM.error_api": "Hi ha hagut un error. Torna-ho a provar o envia'm un correu electrònic directament.",
+    "FORM.error_network": "No s'ha pogut connectar amb el servidor: comprova la connexió o envia'm un correu electrònic directament.",
+    // Footer
+    "FOOTER.cta": "Parlem!",
+    "FOOTER.home": "home",
+    "FOOTER.work": "projectes",
+    "FOOTER.about": "sobre mi",
+    "FOOTER.contact": "contacte",
+    "FOOTER.copyright": "© 2026 Alberto Soler · Montgat, Barcelona",
+    "FOOTER.lang_note": "EN · ES · CA",
+    "FOOTER.legal": "Avís Legal",
+    "FOOTER.privacy": "Política de Privacitat",
+    // Avís legal
+    "LEGAL.title": "Avís Legal",
+    "LEGAL.intro": "En compliment de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), s'informa de les dades següents:",
+    "LEGAL.k_owner": "Titular",
+    "LEGAL.k_nif": "NIF",
+    "LEGAL.k_address": "Domicili",
+    "LEGAL.v_address": "Carrer Francesc Layret, 98, Badalona, 08911, Espanya",
+    "LEGAL.k_email": "Correu electrònic",
+    "LEGAL.k_web": "Lloc web",
+    "LEGAL.k_activity": "Activitat",
+    "LEGAL.v_activity": "Serveis de disseny gràfic, identitat de marca i packaging.",
+    "LEGAL.s1_h": "Objecte.",
+    "LEGAL.s1_p": "Aquest lloc web té caràcter informatiu i de portfolio professional. L'accés i l'ús d'aquest lloc atribueixen la condició d'usuari i impliquen l'acceptació d'aquest Avís Legal.",
+    "LEGAL.s2_h": "Propietat intel·lectual.",
+    "LEGAL.s2_p": "Tots els continguts del lloc (dissenys, textos, imatges, logotips i projectes mostrats) són titularitat d'Alberto Soler Alemany o dels seus respectius clients, i estan protegits per la normativa de propietat intel·lectual. Queda prohibida la seva reproducció, distribució o modificació sense autorització expressa.",
+    "LEGAL.s3_h": "Responsabilitat.",
+    "LEGAL.s3_p": "El titular no es fa responsable del mal ús que es faci dels continguts d'aquest lloc, que serà responsabilitat exclusiva de l'usuari.",
+    "LEGAL.s4_h": "Legislació aplicable.",
+    "LEGAL.s4_p": "Aquest Avís Legal es regeix per la legislació espanyola. Per a qualsevol controvèrsia, les parts se sotmeten als jutjats i tribunals que corresponguin d'acord amb el dret.",
+    // Política de privacitat
+    "PRIVACY.title": "Política de Privacitat",
+    "PRIVACY.s1_h": "Responsable del tractament.",
+    "PRIVACY.s1_p": "Alberto Soler Alemany · NIF 48134874X · Carrer Francesc Layret, 98, Badalona, 08911, Espanya · work@albertosolerdesign.com",
+    "PRIVACY.s2_h": "Quines dades recollim i amb quina finalitat?",
+    "PRIVACY.s2_p": "A través del formulari de contacte recollim el teu nom, el correu electrònic i el contingut del missatge, amb l'única finalitat d'atendre i respondre la teva consulta. No es recullen dades per a cap altra finalitat ni s'elaboren perfils.",
+    "PRIVACY.s3_h": "Base legal.",
+    "PRIVACY.s3_p": "El tractament es basa en el teu consentiment, que atorgues en enviar el formulari.",
+    "PRIVACY.s4_h": "Conservació.",
+    "PRIVACY.s4_p": "Les dades es conserven durant el temps necessari per atendre la teva sol·licitud i, posteriorment, fins que en sol·licitis la supressió.",
+    "PRIVACY.s5_h": "Destinataris i encarregats del tractament.",
+    "PRIVACY.s5_p": "L'enviament del formulari es gestiona mitjançant Web3Forms, un servei que actua com a encarregat del tractament i que processa les dades en servidors que es poden ubicar fora de l'Espai Econòmic Europeu, amb les garanties previstes per la normativa aplicable. El lloc està allotjat a Cloudflare Pages (Cloudflare, Inc.). No es cedeixen dades a tercers excepte per obligació legal.",
+    "PRIVACY.s6_h": "Analítica i galetes.",
+    "PRIVACY.s6_p": "Aquest lloc utilitza Cloudflare Web Analytics, una eina d'analítica que no fa servir galetes ni recopila dades personals identificatives dels visitants. Per això, aquest lloc no instal·la galetes de seguiment ni publicitàries i no requereix bàner de consentiment. Únicament s'utilitza l'emmagatzematge local del navegador per recordar la teva preferència d'idioma, funció necessària per al funcionament del lloc.",
+    "PRIVACY.s7_h": "Els teus drets.",
+    "PRIVACY.s7_a": "Pots exercir els teus drets d'accés, rectificació, supressió, oposició, limitació del tractament i portabilitat escrivint a work@albertosolerdesign.com. Així mateix, tens dret a presentar una reclamació davant l'Agència Espanyola de Protecció de Dades (",
+    "PRIVACY.s7_b": ") si consideres que el tractament no s'ajusta a la normativa.",
+    // Meta / SEO
+    "META.title": "Alberto Soler — Disseny Gràfic & Comunicació Visual",
+    "META.description": "Alberto Soler — Disseny Gràfic & Comunicació Visual. Estratègia de marca, identitat visual i direcció d'art, ubicat a Barcelona.",
+    // Mail (form submission) — same subject as ES so inbox filters keep working
+    "MAIL.subject": "[SOLICITUD WORK] {name}",
+    // Accessibility (aria-labels)
+    "A11Y.lang": "Canviar idioma",
+    "A11Y.menu_open": "Obrir menú",
+    "A11Y.menu_close": "Tancar menú",
+    "A11Y.prev_proj": "Projectes anteriors",
+    "A11Y.next_proj": "Projectes següents",
+    "A11Y.prev_img": "Imatge anterior",
+    "A11Y.next_img": "Imatge següent",
+    "A11Y.breadcrumb": "Ruta de navegació",
+    "A11Y.remove_file": "Eliminar {file}",
+    // Image drop placeholders
+    "IMG.hero": "Arrossega el teu retrat aquí",
+    "IMG.about": "Fes clic o deixa anar un retrat",
+    "IMG.work_card": "Deixa anar la portada de {name}",
+    "IMG.case_main": "Deixa anar una imatge de {name}",
+    "IMG.gallery": "{name} · imatge {n}",
+  },
 };
 
-/* ---------------- Per-project Spanish fields ------------------------ */
+/* ---------------- Per-project ES / CA fields ------------------------ */
 // English lives on the WORKS entries (screens.jsx); these override per field
-// when the language is Spanish. Brand names + titleLines stay as-is.
+// when the language is Spanish or Catalan. Brand names + titleLines stay as-is.
 export const PROJECT_I18N = {
   "can-soler": { es: {
     kind: "Heladería y Turronería, Alimentario",
     category: "Branding, Packaging, Comunicación Visual",
     services: "Estrategia de Marca\nIdentidad Visual\nAplicaciones",
     desc: "Can Soler es una de las heladerías más emblemáticas de Badalona desde 1969, y lleva generaciones deleitando a sus clientes con helados artesanales y turrón tradicional. Al tratarse de un negocio estacional, su actividad gira en torno a dos momentos clave del año: la temporada de verano y la campaña navideña.\n\nLa marca está dirigida por Albert Soler, galardonado con el título de Campeón de España de Heladería en 2019. Más que una simple heladería, Can Soler representa la tradición familiar, la artesanía y el compromiso con los métodos clásicos que se han ido perfeccionando y elevando con esmero a lo largo de los años.",
+  }, ca: {
+    kind: "Gelateria i Torroneria, Alimentació",
+    category: "Branding, Packaging, Comunicació Visual",
+    services: "Estratègia de Marca\nIdentitat Visual\nAplicacions",
+    desc: "Can Soler és una de les gelateries més emblemàtiques de Badalona des del 1969, i fa generacions que delecta els seus clients amb gelats artesans i torró tradicional. Com que és un negoci estacional, la seva activitat gira al voltant de dos moments clau de l'any: la temporada d'estiu i la campanya de Nadal.\n\nLa marca està dirigida per Albert Soler, guardonat amb el títol de Campió d'Espanya de Gelateria el 2019. Més que una simple gelateria, Can Soler representa la tradició familiar, l'artesania i el compromís amb els mètodes clàssics que s'han anat perfeccionant i elevant amb cura al llarg dels anys.",
   } },
   "iaia": { es: {
     kind: "Cheesecake, Alimentario",
     category: "Branding, Packaging, Comunicación Visual",
     services: "Identidad Visual\nEstrategia de Marca\nAplicaciones",
     desc: "IAIA nació en Cerdanyola del Vallès durante la pandemia. Lo que comenzó como un simple pasatiempo —hacer tartas de queso en casa— pronto se convirtió en algo mucho más grande cuando Albert Toà se dio cuenta de su potencial más allá de la cocina. Junto con su familia, transformó esa pasión en IAIA.\n\nHoy en día, la marca se ha hecho famosa por sus emblemáticas tartas de queso y su fuerte presencia en mercados de alimentos y festivales gastronómicos, donde sigue ganándose un público fiel gracias a la calidad, la artesanía y una identidad distintiva.",
+  }, ca: {
+    kind: "Cheesecake, Alimentació",
+    category: "Branding, Packaging, Comunicació Visual",
+    services: "Identitat Visual\nEstratègia de Marca\nAplicacions",
+    desc: "IAIA va néixer a Cerdanyola del Vallès durant la pandèmia. El que va començar com un simple passatemps —fer pastissos de formatge a casa— aviat es va convertir en alguna cosa molt més gran quan Albert Toà se'n va adonar del potencial més enllà de la cuina. Juntament amb la seva família, va transformar aquesta passió en IAIA.\n\nAvui dia, la marca s'ha fet famosa pels seus emblemàtics pastissos de formatge i per la seva forta presència en mercats d'aliments i festivals gastronòmics, on continua guanyant-se un públic fidel gràcies a la qualitat, l'artesania i una identitat distintiva.",
   } },
   "saint-louis": { es: {
     kind: "Lujo Silencioso",
@@ -274,6 +410,12 @@ export const PROJECT_I18N = {
     services: "Identidad Visual\nEstrategia de Marca\nAplicaciones",
     typeOfProject: "Proyecto de Final de Grado",
     desc: "«Saint Louis» es mi proyecto de final de carrera desarrollado en la universidad. El proyecto explora la investigación heráldica a través de un enfoque contemporáneo y minimalista, reinterpretando el simbolismo tradicional dentro de un lenguaje visual moderno.\n\nEl concepto que subyace al proyecto se basa en una sencilla pregunta: si un monarca medieval viviera hoy en día, ¿cómo serían su imagen, su comunicación visual y su marca personal?\n\nLa identidad se inspira en Luis IX de Francia, también conocido como San Luis, un monarca recordado por su humildad, devoción y fuerte vínculo con la fe católica, lo que finalmente condujo a su canonización.\n\nEl sistema de identidad visual se divide en tres marcas distintas, cada una diseñada para un propósito específico: el símbolo del logotipo se utiliza para aplicaciones corporativas, el escudo heráldico representa la dimensión simbólica de la marca y la firma se reserva para la autoría y aplicaciones más personales.",
+  }, ca: {
+    kind: "Luxe Silenciós",
+    category: "Branding, Identitat Visual",
+    services: "Identitat Visual\nEstratègia de Marca\nAplicacions",
+    typeOfProject: "Projecte de Final de Grau",
+    desc: "«Saint Louis» és el meu projecte de final de grau desenvolupat a la universitat. El projecte explora la recerca heràldica a través d'un enfocament contemporani i minimalista, reinterpretant el simbolisme tradicional dins d'un llenguatge visual modern.\n\nEl concepte que hi ha darrere del projecte es basa en una pregunta senzilla: si un monarca medieval visqués avui dia, com serien la seva imatge, la seva comunicació visual i la seva marca personal?\n\nLa identitat s'inspira en Lluís IX de França, també conegut com a Sant Lluís, un monarca recordat per la seva humilitat, devoció i fort vincle amb la fe catòlica, que finalment va conduir a la seva canonització.\n\nEl sistema d'identitat visual es divideix en tres marques diferents, cadascuna dissenyada per a un propòsit específic: el símbol del logotip s'utilitza per a aplicacions corporatives, l'escut heràldic representa la dimensió simbòlica de la marca i la signatura es reserva per a l'autoria i aplicacions més personals.",
   } },
   "creative4funnel": { es: {
     kind: "Marketing Digital",
@@ -281,6 +423,12 @@ export const PROJECT_I18N = {
     services: "Naming\nMarca",
     typeOfProject: "Freelance",
     desc: "CREATIVE4FUNNEL es un estudio de marketing digital con sede en Andorra, fundado y dirigido por Marc Ramos. El estudio se especializa en estrategias de marketing digital, desarrollo de embudos de ventas y la organización de eventos a medida para emprendedores del sector de los productos informativos y creadores online.\n\nCon un claro enfoque en el crecimiento y la conversión de la audiencia, CREATIVE4FUNNEL combina el pensamiento estratégico, los contenidos y las experiencias en directo para ayudar a las marcas a reforzar su presencia digital y hacer crecer su negocio de forma eficaz.",
+  }, ca: {
+    kind: "Màrqueting Digital",
+    category: "Logotip",
+    services: "Naming\nMarca",
+    typeOfProject: "Freelance",
+    desc: "CREATIVE4FUNNEL és un estudi de màrqueting digital amb seu a Andorra, fundat i dirigit per Marc Ramos. L'estudi s'especialitza en estratègies de màrqueting digital, desenvolupament d'embuts de vendes i l'organització d'esdeveniments a mida per a emprenedors del sector dels infoproductes i creadors en línia.\n\nAmb un clar enfocament en el creixement i la conversió de l'audiència, CREATIVE4FUNNEL combina el pensament estratègic, els continguts i les experiències en directe per ajudar les marques a reforçar la seva presència digital i fer créixer el seu negoci de manera eficaç.",
   } },
   "cheff": { es: {
     kind: "Bocadillos, Alimentario",
@@ -288,6 +436,12 @@ export const PROJECT_I18N = {
     services: "Identidad Visual\nAplicaciones",
     typeOfProject: "Proyecto Universitario",
     desc: "CHEFF es una marca ficticia creada en el marco de un proyecto universitario. El concepto se centra en la entrega a domicilio de bocadillos ecológicos, combinando la sostenibilidad, la comodidad y una imagen de marca contemporánea en una experiencia moderna de entrega de comida a domicilio.",
+  }, ca: {
+    kind: "Entrepans, Alimentació",
+    category: "Identitat Visual",
+    services: "Identitat Visual\nAplicacions",
+    typeOfProject: "Projecte Universitari",
+    desc: "CHEFF és una marca fictícia creada en el marc d'un projecte universitari. El concepte se centra en el lliurament a domicili d'entrepans ecològics, combinant la sostenibilitat, la comoditat i una imatge de marca contemporània en una experiència moderna de lliurament de menjar a domicili.",
   } },
   "embudoox": { es: {
     kind: "Embudos de Venta",
@@ -295,6 +449,12 @@ export const PROJECT_I18N = {
     services: "Logotipo",
     typeOfProject: "Freelance",
     desc: "EMBUDOOX es una empresa de marketing digital con sede en Andorra, especializada en la estrategia y el desarrollo de embudos de ventas. Su identidad visual y emocional se basa en los conceptos de éxito, rendimiento y eficacia.",
+  }, ca: {
+    kind: "Embuts de Venda",
+    category: "Logotip",
+    services: "Logotip",
+    typeOfProject: "Freelance",
+    desc: "EMBUDOOX és una empresa de màrqueting digital amb seu a Andorra, especialitzada en l'estratègia i el desenvolupament d'embuts de vendes. La seva identitat visual i emocional es basa en els conceptes d'èxit, rendiment i eficàcia.",
   } },
   "cmp-spain": { es: {
     kind: "Pastelería, Alimentario",
@@ -302,6 +462,12 @@ export const PROJECT_I18N = {
     services: "Logotipo",
     typeOfProject: "Freelance",
     desc: "CMP Spain es el nombre del Equipo Nacional de Pastelería de España, que representó a España en el Campeonato de Europa de 2026 y que pronto competirá en el Campeonato del Mundo. La identidad de marca se articula en torno a la abreviatura «ESP», derivada del nombre del país, creando una forma gráfica lineal que evoca la morfología tradicional en capas de un pastel.",
+  }, ca: {
+    kind: "Pastisseria, Alimentació",
+    category: "Logotip",
+    services: "Logotip",
+    typeOfProject: "Freelance",
+    desc: "CMP Spain és el nom de l'Equip Nacional de Pastisseria d'Espanya, que va representar Espanya al Campionat d'Europa del 2026 i que aviat competirà al Campionat del Món. La identitat de marca s'articula al voltant de l'abreviatura «ESP», derivada del nom del país, creant una forma gràfica lineal que evoca la morfologia tradicional en capes d'un pastís.",
   } },
 };
 
@@ -315,7 +481,7 @@ export function LangProvider({ children }) {
   const [lang, setLangState] = useState(() => {
     try {
       const s = localStorage.getItem("lang");
-      if (s === "en" || s === "es") return s;
+      if (LANGS.includes(s)) return s;
     } catch (e) {}
     return "en";
   });
@@ -331,11 +497,11 @@ export function LangProvider({ children }) {
     return interpolate(val, vars);
   };
 
-  // Per-project field: Spanish override when present, else the English value
+  // Per-project field: ES/CA override when present, else the English value
   // already on the WORKS entry.
   const tp = (work, field) => {
-    if (lang === "es") {
-      const o = PROJECT_I18N[work.id] && PROJECT_I18N[work.id].es;
+    if (lang !== "en") {
+      const o = PROJECT_I18N[work.id] && PROJECT_I18N[work.id][lang];
       if (o && o[field] != null) return o[field];
     }
     return work[field];
