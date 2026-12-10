@@ -5,6 +5,11 @@ import { I, Breadcrumbs, ContactForm } from "./components.jsx";
 import { useLang } from "./i18n.jsx";
 
 const WORKS = [
+{ id: "onami", name: "ONAMI", year: 2026, layout: "C",
+  image: "assets/work/onami-card.webp",
+  product: "",
+  collaborators: [],
+  desc: "" },
 { id: "can-soler", name: "Can Soler", year: 2025, layout: "B",
   image: "assets/work/can-soler-card.jpg",
   galleryCount: 8,
@@ -133,8 +138,8 @@ const REEL_FRAMES = [
    which Chrome over-saturates); the poster is their first frame, so nothing
    jumps when playback starts. */
 const VIDEO_ONAMI = {
-  video: "/assets/video/onami-values-wordmark-desktop.mp4",
-  poster: "/assets/video/onami-values-wordmark-desktop-poster.webp"
+  video: "/assets/video/onami-hero.mp4",
+  poster: "/assets/video/onami-hero-poster.webp"
 };
 const VIDEO_IAIA = {
   video: "/assets/video/iaia-brand-intro-portfolio.mp4",
@@ -146,12 +151,19 @@ const VIDEO_CAN_SOLER = {
 };
 const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA, VIDEO_CAN_SOLER];
 
-/* Case-study layouts: "A" (default) is copy + main image; "B" (layout: "B"
-   on the WORKS entry) opens with the brand animation from the home, full
-   width, above everything else on the page. */
-const CASE_HERO_VIDEO = {
-  "can-soler": VIDEO_CAN_SOLER,
-  "iaia": VIDEO_IAIA
+/* Case-study layouts (the `layout` field on a WORKS entry):
+   A (default) — back bar, copy + main image, image carousel.
+   B — A plus a full-width brand animation (`top`) under the back bar.
+   C — B, with a video (`side`) in place of the main image and a full-width
+       video (`bottom`, same footprint as `top`) in place of the carousel. */
+const CASE_VIDEOS = {
+  "can-soler": { top: VIDEO_CAN_SOLER },
+  "iaia": { top: VIDEO_IAIA },
+  "onami": {
+    top: { video: "/assets/video/onami-manifesto.mp4", poster: "/assets/video/onami-manifesto-poster.webp" },
+    side: { video: "/assets/video/onami-symbol.mp4", poster: "/assets/video/onami-symbol-poster.webp" },
+    bottom: { video: "/assets/video/onami-mesh.mp4", poster: "/assets/video/onami-mesh-poster.webp" }
+  }
 };
 
 /* Reduced motion drops the fast photo cuts but keeps the videos, which
@@ -334,6 +346,48 @@ function ShotVideo({ frame, label, className }) {
 
 }
 
+/* A looping case-study video. `lazy` ones (below the fold) only fetch once
+   they come within ~600px of the viewport; until then the poster shows. */
+function CaseVideo({ frame, label, className, lazy }) {
+  const ref = React.useRef(null);
+  const [near, setNear] = React.useState(!lazy);
+
+  React.useEffect(() => {
+    if (near) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver !== "function") {setNear(true);return;}
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {setNear(true);io.disconnect();}
+    }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!near || !v) return;
+    v.muted = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }, [near]);
+
+  return (
+    <video
+      ref={ref}
+      className={className}
+      src={near ? frame.video : undefined}
+      poster={frame.poster}
+      muted
+      loop
+      playsInline
+      autoPlay={near}
+      preload={near ? "auto" : "none"}
+      disablePictureInPicture
+      aria-label={label}
+      aria-hidden={label ? undefined : true} />);
+
+}
+
 function HomeShot({ frames, caseId, name: fallbackName, openCase }) {
   const { tp } = useLang();
   const name = projectName(tp, caseId, fallbackName);
@@ -484,17 +538,24 @@ function HomeScreen({ setScreen, openCase }) {
       </div>
 
       <div className="container home-shots" ref={revealRef}>
+        {/* Motion-led shots are just their video: no stills on hover. */}
+        <HomeShot
+          caseId="onami"
+          name="ONAMI"
+          openCase={openCase}
+          frames={[VIDEO_ONAMI]} />
+
         <HomeShot
           caseId="can-soler"
           name="Can Soler"
           openCase={openCase}
-          frames={[VIDEO_CAN_SOLER, "home-can-soler-1", "home-can-soler-2", "home-can-soler-3"]} />
+          frames={[VIDEO_CAN_SOLER]} />
 
         <HomeShot
           caseId="iaia"
           name="IAIA"
           openCase={openCase}
-          frames={[VIDEO_IAIA, "home-iaia-2", "home-iaia-3"]} />
+          frames={[VIDEO_IAIA]} />
 
         <HomeShot
           caseId="saint-louis"
@@ -685,7 +746,8 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
   const name = tp(w, "name");
   const collaborators = tp(w, "collaborators") || [];
-  const heroVideo = w.layout === "B" ? CASE_HERO_VIDEO[w.id] : null;
+  const videos = w.layout === "B" || w.layout === "C" ? CASE_VIDEOS[w.id] || {} : {};
+  const product = tp(w, "product");
 
   return (
     <section className="case-study">
@@ -699,11 +761,11 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
         </div>
       </div>
 
-      {heroVideo ?
+      {videos.top ?
       <div className="container case-hero">
           <div className="case-hero-media">
-            {/* keyed by project so stepping Can Soler ⇄ IAIA restarts playback */}
-            <ShotVideo key={w.id} frame={heroVideo} label={name} className="case-hero-video" />
+            {/* keyed by project so stepping between B/C projects restarts playback */}
+            <CaseVideo key={w.id} frame={videos.top} label={name} className="case-hero-video" />
           </div>
         </div> :
       null}
@@ -718,7 +780,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
           <div className="case-section case-details-block">
             <div className="case-section-head">{t("CASE.details_head")}</div>
-            <div className="case-details-row case-details-product">{tp(w, "product")}</div>
+            {product ? <div className="case-details-row case-details-product">{product}</div> : null}
             {collaborators.length ?
             <ul className="case-details-row case-details-collab">
                 {collaborators.map(([role, person]) =>
@@ -732,7 +794,9 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
         </div>
 
         <div className="case-media">
-          {w.image ?
+          {videos.side ?
+          <CaseVideo key={w.id} frame={videos.side} label={name} className="case-media-img" /> :
+          w.image ?
           <img src={w.image} alt={name} className="case-media-img" /> :
 
           <image-slot
@@ -745,7 +809,13 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
         </div>
       </div>
 
-      <CaseGallery caseId={w.id} caseName={name} count={w.galleryCount || 4} />
+      {videos.bottom ?
+      <div className="container case-hero case-hero-bottom">
+          <div className="case-hero-media">
+            <CaseVideo key={w.id} frame={videos.bottom} className="case-hero-video" lazy />
+          </div>
+        </div> :
+      <CaseGallery caseId={w.id} caseName={name} count={w.galleryCount || 4} />}
 
       <div className="container case-nav">
         {prev ? (

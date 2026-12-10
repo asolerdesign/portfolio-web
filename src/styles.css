@@ -888,6 +888,9 @@ body.show-grid .grid-overlay { display: block; }
   object-fit: cover;
   display: block;
 }
+/* Layout C: the full-width video that replaces the carousel — same gap above
+   it as the carousel has. */
+.case-hero.case-hero-bottom { margin: var(--grid-gap) 0 0; }
 @media (max-width: 720px) { .case-study { padding: 16px 0 56px; } }
 
 .case-back {
