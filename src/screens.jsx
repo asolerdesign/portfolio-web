@@ -166,7 +166,10 @@ const CASE_VIDEOS = {
     // keeps its full frame instead of the hero's 16:7 crop, on phones too.
     top: { video: "/assets/video/cansoler-sentits.mp4", poster: "/assets/video/cansoler-sentits-poster.webp", sound: true, aspect: "16 / 9" }
   },
-  "iaia": { top: VIDEO_IAIA },
+  "iaia": {
+    // Kinetic type running to the edges: full 16:9 frame, like Can Soler.
+    top: { video: "/assets/video/iaia-burnt-creamy.mp4", poster: "/assets/video/iaia-burnt-creamy-poster.webp", sound: true, aspect: "16 / 9" }
+  },
   "onami": {
     top: { video: "/assets/video/onami-manifesto.mp4", poster: "/assets/video/onami-manifesto-poster.webp", sound: true },
     side: VIDEO_ONAMI_SYMBOL,
