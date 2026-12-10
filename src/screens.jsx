@@ -7,9 +7,9 @@ import { useLang } from "./i18n.jsx";
 const WORKS = [
 { id: "onami", name: "ONAMI", year: 2026, layout: "C",
   image: "assets/work/onami-card.webp",
-  product: "",
-  collaborators: [],
-  desc: "" },
+  product: "Creative Direction, Visual Identity, Packaging",
+  collaborators: [["Creative Director & Designer", "Alberto Soler"]],
+  desc: "ONAMI is a brand specialising in products for cats. The brief was to create the brand from scratch: starting with the naming, moving on to the visual identity and finishing with the packaging of its first product, tofu cat litter. The brief set three conditions: the brand had to be able to grow beyond litter into other pet products, have a premium yet accessible positioning, and convey tranquillity and calm through a minimalist code.\n\nThe concept was born from the association of several ideas. Before moving on to the naming, five brand values were defined, and their initials later gave rise to the name ONAMI. From this association with the number 5 comes a rule that applies across the whole brand universe, with 5 as its axis: grids based on multiples of 5, proportions derived from the number, a maximum of five formats or flavours per product, and a symbol created by multiplying the base shape of the mark by five.\n\nThe result of this conceptual anchoring and storytelling is a restrained, luminous and airy identity that feels carefully crafted without drifting away from everyday use and that, through its delicacy and tone of voice, conveys a sense of calm, cleanliness, love and closeness." },
 { id: "can-soler", name: "Can Soler", year: 2025, layout: "B",
   image: "assets/work/can-soler-card.jpg",
   galleryCount: 8,
@@ -160,7 +160,7 @@ const CASE_VIDEOS = {
   "can-soler": { top: VIDEO_CAN_SOLER },
   "iaia": { top: VIDEO_IAIA },
   "onami": {
-    top: { video: "/assets/video/onami-manifesto.mp4", poster: "/assets/video/onami-manifesto-poster.webp" },
+    top: { video: "/assets/video/onami-manifesto.mp4", poster: "/assets/video/onami-manifesto-poster.webp", sound: true },
     side: { video: "/assets/video/onami-symbol.mp4", poster: "/assets/video/onami-symbol-poster.webp" },
     bottom: { video: "/assets/video/onami-mesh.mp4", poster: "/assets/video/onami-mesh-poster.webp" }
   }
@@ -347,10 +347,16 @@ function ShotVideo({ frame, label, className }) {
 }
 
 /* A looping case-study video. `lazy` ones (below the fold) only fetch once
-   they come within ~600px of the viewport; until then the poster shows. */
+   they come within ~600px of the viewport; until then the poster shows.
+   A frame with `sound: true` keeps its audio and gets a speaker toggle (no
+   timeline). It tries to start with sound — allowed once the visitor has
+   clicked on the site, which is how a case study is reached — and falls
+   back to muted when the browser refuses (e.g. a direct page load). */
 function CaseVideo({ frame, label, className, lazy }) {
+  const { t } = useLang();
   const ref = React.useRef(null);
   const [near, setNear] = React.useState(!lazy);
+  const [muted, setMuted] = React.useState(!frame.sound);
 
   React.useEffect(() => {
     if (near) return;
@@ -366,25 +372,57 @@ function CaseVideo({ frame, label, className, lazy }) {
   React.useEffect(() => {
     const v = ref.current;
     if (!near || !v) return;
-    v.muted = true;
+    let live = true;
+    const playMuted = () => {
+      v.muted = true;
+      if (live) setMuted(true);
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    if (!frame.sound) {playMuted();return () => {live = false;};}
+    v.muted = false;
     const p = v.play();
-    if (p && p.catch) p.catch(() => {});
+    if (p && p.catch) p.catch((err) => {if (live && err && err.name !== "AbortError") playMuted();});
+    return () => {live = false;};
   }, [near]);
 
+  const toggleSound = (e) => {
+    e.stopPropagation();
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !muted;
+    setMuted(!muted);
+    if (v.paused) {const p = v.play();if (p && p.catch) p.catch(() => {});}
+  };
+
+  const video =
+  <video
+    ref={ref}
+    className={className}
+    src={near ? frame.video : undefined}
+    poster={frame.poster}
+    muted={!frame.sound}
+    loop
+    playsInline
+    autoPlay={near && !frame.sound}
+    preload={near ? "auto" : "none"}
+    disablePictureInPicture
+    aria-label={label}
+    aria-hidden={label ? undefined : true} />;
+
+  if (!frame.sound) return video;
   return (
-    <video
-      ref={ref}
-      className={className}
-      src={near ? frame.video : undefined}
-      poster={frame.poster}
-      muted
-      loop
-      playsInline
-      autoPlay={near}
-      preload={near ? "auto" : "none"}
-      disablePictureInPicture
-      aria-label={label}
-      aria-hidden={label ? undefined : true} />);
+    <>
+      {video}
+      <button
+        type="button"
+        className="case-video-sound"
+        onClick={toggleSound}
+        aria-pressed={!muted}
+        aria-label={muted ? t("A11Y.unmute") : t("A11Y.mute")}>
+        {muted ? <I.SoundOff /> : <I.SoundOn />}
+      </button>
+    </>);
 
 }
 

@@ -123,6 +123,8 @@ export const STRINGS = {
     "A11Y.next_img": "Next image",
     "A11Y.breadcrumb": "Directory route",
     "A11Y.remove_file": "Remove {file}",
+    "A11Y.mute": "Mute",
+    "A11Y.unmute": "Unmute",
     // Image drop placeholders
     "IMG.hero": "Drag your portrait here",
     "IMG.about": "Click or drop a portrait",
@@ -240,6 +242,8 @@ export const STRINGS = {
     "A11Y.next_img": "Imagen siguiente",
     "A11Y.breadcrumb": "Ruta de navegación",
     "A11Y.remove_file": "Eliminar {file}",
+    "A11Y.mute": "Silenciar",
+    "A11Y.unmute": "Activar sonido",
     // Image drop placeholders
     "IMG.hero": "Arrastra tu retrato aquí",
     "IMG.about": "Haz clic o suelta un retrato",
@@ -357,6 +361,8 @@ export const STRINGS = {
     "A11Y.next_img": "Imatge següent",
     "A11Y.breadcrumb": "Ruta de navegació",
     "A11Y.remove_file": "Eliminar {file}",
+    "A11Y.mute": "Silenciar",
+    "A11Y.unmute": "Activar el so",
     // Image drop placeholders
     "IMG.hero": "Arrossega el teu retrat aquí",
     "IMG.about": "Fes clic o deixa anar un retrat",
@@ -371,6 +377,18 @@ export const STRINGS = {
 // when the language is Spanish or Catalan. `name` is only set where the
 // project's name itself translates; collaborators are [role, person] pairs.
 export const PROJECT_I18N = {
+  "onami": {
+    es: {
+      product: "Dirección Creativa, Identidad Visual, Packaging",
+      collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
+      desc: "ONAMI es una marca especializada en productos para gatos. El encargo consiste en crear la marca desde cero: empezando por el naming, siguiendo con la identidad visual y terminando con el packaging de su primer producto, la arena de tofu para gatos. El briefing plantea tres condiciones: que la marca pueda crecer más allá de la arena hacia otros productos para mascotas, que tenga un posicionamiento premium pero accesible y que transmita tranquilidad y calma mediante un código minimalista.\n\nEl concepto nace de la asociación de varias ideas. Antes de pasar a la ideación del naming, se definieron cinco valores de marca, cuyas iniciales dieron lugar más adelante al nombre ONAMI. De esa asociación con el número 5 surge una regla que se aplica a todo el universo de la marca y que usa el 5 como eje: retículas basadas en múltiplos de 5, proporciones derivadas del número, un máximo de cinco formatos o sabores por producto y un isotipo que nace de multiplicar por cinco la forma base del símbolo.\n\nEl resultado de este anclaje conceptual y del storytelling es una identidad sobria, luminosa y con mucho aire, que se ve cuidada sin alejarse del uso diario y que transmite, con su delicadeza y su tono de comunicación, una sensación de calma, limpieza, amor y cercanía.",
+    },
+    ca: {
+      product: "Direcció Creativa, Identitat Visual, Packaging",
+      collaborators: [["Director Creatiu i Dissenyador", "Alberto Soler"]],
+      desc: "ONAMI és una marca especialitzada en productes per a gats. L'encàrrec consisteix a crear la marca des de zero: començant pel naming, seguint amb la identitat visual i acabant amb el packaging del seu primer producte, la sorra de tofu per a gats. El briefing planteja tres condicions: que la marca pugui créixer més enllà de la sorra cap a altres productes per a mascotes, que tingui un posicionament prèmium però accessible i que transmeti tranquil·litat i calma mitjançant un codi minimalista.\n\nEl concepte neix de l'associació de diverses idees. Abans de passar a la ideació del naming, es van definir cinc valors de marca, les inicials dels quals van donar lloc més endavant al nom ONAMI. D'aquesta associació amb el número 5 sorgeix una regla que s'aplica a tot l'univers de la marca i que fa servir el 5 com a eix: retícules basades en múltiples de 5, proporcions derivades del número, un màxim de cinc formats o sabors per producte i un isotip que neix de multiplicar per cinc la forma base del símbol.\n\nEl resultat d'aquest ancoratge conceptual i de l'storytelling és una identitat sòbria, lluminosa i amb molt d'aire, que es veu acurada sense allunyar-se de l'ús diari i que transmet, amb la seva delicadesa i el seu to de comunicació, una sensació de calma, netedat, amor i proximitat.",
+    },
+  },
   "can-soler": {
     es: {
       product: "Identidad Visual, Packaging, Web, Redes Sociales",
