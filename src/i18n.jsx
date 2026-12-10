@@ -35,10 +35,6 @@ export const STRINGS = {
     // Case study labels
     "CASE.back": "All work",
     "CASE.details_head": "Details",
-    "CASE.k_services": "Services",
-    "CASE.k_industry": "Industry",
-    "CASE.k_type": "Type of Project",
-    "CASE.type_default": "Collaboration with Estudi Santamaria.",
     // About
     "ABOUT.title": "As a human, as a designer.",
     "ABOUT.p1": "Hi, I'm Alberto Soler. A designer based in Barcelona in pursuit of greatness. I'm specialized in Brand Strategy, Visual Communication, Packaging and UI Design.",
@@ -156,10 +152,6 @@ export const STRINGS = {
     // Case study labels
     "CASE.back": "Proyectos",
     "CASE.details_head": "Detalles",
-    "CASE.k_services": "Servicios",
-    "CASE.k_industry": "Industria",
-    "CASE.k_type": "Proyecto",
-    "CASE.type_default": "Colaboración con Estudi Santamaria",
     // About
     "ABOUT.title": "Como humano, como diseñador.",
     "ABOUT.p1": "Hola, soy Alberto Soler, diseñador afincado en Barcelona en busca de la excelencia y mejora constante. Estoy especializado en estrategia de marca, comunicación visual, packaging y diseño de interfaces.",
@@ -277,10 +269,6 @@ export const STRINGS = {
     // Case study labels
     "CASE.back": "Projectes",
     "CASE.details_head": "Detalls",
-    "CASE.k_services": "Serveis",
-    "CASE.k_industry": "Indústria",
-    "CASE.k_type": "Projecte",
-    "CASE.type_default": "Col·laboració amb Estudi Santamaria",
     // About
     "ABOUT.title": "Com a humà, com a dissenyador.",
     "ABOUT.p1": "Hola, soc l'Alberto Soler, dissenyador establert a Barcelona a la recerca de l'excel·lència i la millora constant. Estic especialitzat en estratègia de marca, comunicació visual, packaging i disseny d'interfícies.",
@@ -380,95 +368,95 @@ export const STRINGS = {
 
 /* ---------------- Per-project ES / CA fields ------------------------ */
 // English lives on the WORKS entries (screens.jsx); these override per field
-// when the language is Spanish or Catalan. Brand names + titleLines stay as-is.
+// when the language is Spanish or Catalan. `name` is only set where the
+// project's name itself translates; collaborators are [role, person] pairs.
 export const PROJECT_I18N = {
-  "can-soler": { es: {
-    kind: "Heladería y Turronería, Alimentario",
-    category: "Branding, Packaging, Comunicación Visual",
-    services: "Estrategia de Marca\nIdentidad Visual\nAplicaciones",
-    desc: "Can Soler es una de las heladerías más emblemáticas de Badalona desde 1969, y lleva generaciones deleitando a sus clientes con helados artesanales y turrón tradicional. Al tratarse de un negocio estacional, su actividad gira en torno a dos momentos clave del año: la temporada de verano y la campaña navideña.\n\nLa marca está dirigida por Albert Soler, galardonado con el título de Campeón de España de Heladería en 2019. Más que una simple heladería, Can Soler representa la tradición familiar, la artesanía y el compromiso con los métodos clásicos que se han ido perfeccionando y elevando con esmero a lo largo de los años.",
-  }, ca: {
-    kind: "Gelateria i Torroneria, Alimentació",
-    category: "Branding, Packaging, Comunicació Visual",
-    services: "Estratègia de Marca\nIdentitat Visual\nAplicacions",
-    desc: "Can Soler és una de les gelateries més emblemàtiques de Badalona des del 1969, i fa generacions que delecta els seus clients amb gelats artesans i torró tradicional. Com que és un negoci estacional, la seva activitat gira al voltant de dos moments clau de l'any: la temporada d'estiu i la campanya de Nadal.\n\nLa marca està dirigida per Albert Soler, guardonat amb el títol de Campió d'Espanya de Gelateria el 2019. Més que una simple gelateria, Can Soler representa la tradició familiar, l'artesania i el compromís amb els mètodes clàssics que s'han anat perfeccionant i elevant amb cura al llarg dels anys.",
-  } },
-  "iaia": { es: {
-    kind: "Cheesecake, Alimentario",
-    category: "Branding, Packaging, Comunicación Visual",
-    services: "Identidad Visual\nEstrategia de Marca\nAplicaciones",
-    desc: "IAIA nació en Cerdanyola del Vallès durante la pandemia. Lo que comenzó como un simple pasatiempo —hacer tartas de queso en casa— pronto se convirtió en algo mucho más grande cuando Albert Toà se dio cuenta de su potencial más allá de la cocina. Junto con su familia, transformó esa pasión en IAIA.\n\nHoy en día, la marca se ha hecho famosa por sus emblemáticas tartas de queso y su fuerte presencia en mercados de alimentos y festivales gastronómicos, donde sigue ganándose un público fiel gracias a la calidad, la artesanía y una identidad distintiva.",
-  }, ca: {
-    kind: "Cheesecake, Alimentació",
-    category: "Branding, Packaging, Comunicació Visual",
-    services: "Identitat Visual\nEstratègia de Marca\nAplicacions",
-    desc: "IAIA va néixer a Cerdanyola del Vallès durant la pandèmia. El que va començar com un simple passatemps —fer pastissos de formatge a casa— aviat es va convertir en alguna cosa molt més gran quan Albert Toà se'n va adonar del potencial més enllà de la cuina. Juntament amb la seva família, va transformar aquesta passió en IAIA.\n\nAvui dia, la marca s'ha fet famosa pels seus emblemàtics pastissos de formatge i per la seva forta presència en mercats d'aliments i festivals gastronòmics, on continua guanyant-se un públic fidel gràcies a la qualitat, l'artesania i una identitat distintiva.",
-  } },
-  "saint-louis": { es: {
-    kind: "Lujo Silencioso",
-    category: "Branding, Identidad Visual",
-    services: "Identidad Visual\nEstrategia de Marca\nAplicaciones",
-    typeOfProject: "Proyecto de Final de Grado",
-    desc: "«Saint Louis» es mi proyecto de final de carrera desarrollado en la universidad. El proyecto explora la investigación heráldica a través de un enfoque contemporáneo y minimalista, reinterpretando el simbolismo tradicional dentro de un lenguaje visual moderno.\n\nEl concepto que subyace al proyecto se basa en una sencilla pregunta: si un monarca medieval viviera hoy en día, ¿cómo serían su imagen, su comunicación visual y su marca personal?\n\nLa identidad se inspira en Luis IX de Francia, también conocido como San Luis, un monarca recordado por su humildad, devoción y fuerte vínculo con la fe católica, lo que finalmente condujo a su canonización.\n\nEl sistema de identidad visual se divide en tres marcas distintas, cada una diseñada para un propósito específico: el símbolo del logotipo se utiliza para aplicaciones corporativas, el escudo heráldico representa la dimensión simbólica de la marca y la firma se reserva para la autoría y aplicaciones más personales.",
-  }, ca: {
-    kind: "Luxe Silenciós",
-    category: "Branding, Identitat Visual",
-    services: "Identitat Visual\nEstratègia de Marca\nAplicacions",
-    typeOfProject: "Projecte de Final de Grau",
-    desc: "«Saint Louis» és el meu projecte de final de grau desenvolupat a la universitat. El projecte explora la recerca heràldica a través d'un enfocament contemporani i minimalista, reinterpretant el simbolisme tradicional dins d'un llenguatge visual modern.\n\nEl concepte que hi ha darrere del projecte es basa en una pregunta senzilla: si un monarca medieval visqués avui dia, com serien la seva imatge, la seva comunicació visual i la seva marca personal?\n\nLa identitat s'inspira en Lluís IX de França, també conegut com a Sant Lluís, un monarca recordat per la seva humilitat, devoció i fort vincle amb la fe catòlica, que finalment va conduir a la seva canonització.\n\nEl sistema d'identitat visual es divideix en tres marques diferents, cadascuna dissenyada per a un propòsit específic: el símbol del logotip s'utilitza per a aplicacions corporatives, l'escut heràldic representa la dimensió simbòlica de la marca i la signatura es reserva per a l'autoria i aplicacions més personals.",
-  } },
-  "creative4funnel": { es: {
-    kind: "Marketing Digital",
-    category: "Logotipo",
-    services: "Naming\nMarca",
-    typeOfProject: "Freelance",
-    desc: "CREATIVE4FUNNEL es un estudio de marketing digital con sede en Andorra, fundado y dirigido por Marc Ramos. El estudio se especializa en estrategias de marketing digital, desarrollo de embudos de ventas y la organización de eventos a medida para emprendedores del sector de los productos informativos y creadores online.\n\nCon un claro enfoque en el crecimiento y la conversión de la audiencia, CREATIVE4FUNNEL combina el pensamiento estratégico, los contenidos y las experiencias en directo para ayudar a las marcas a reforzar su presencia digital y hacer crecer su negocio de forma eficaz.",
-  }, ca: {
-    kind: "Màrqueting Digital",
-    category: "Logotip",
-    services: "Naming\nMarca",
-    typeOfProject: "Freelance",
-    desc: "CREATIVE4FUNNEL és un estudi de màrqueting digital amb seu a Andorra, fundat i dirigit per Marc Ramos. L'estudi s'especialitza en estratègies de màrqueting digital, desenvolupament d'embuts de vendes i l'organització d'esdeveniments a mida per a emprenedors del sector dels infoproductes i creadors en línia.\n\nAmb un clar enfocament en el creixement i la conversió de l'audiència, CREATIVE4FUNNEL combina el pensament estratègic, els continguts i les experiències en directe per ajudar les marques a reforçar la seva presència digital i fer créixer el seu negoci de manera eficaç.",
-  } },
-  "cheff": { es: {
-    kind: "Bocadillos, Alimentario",
-    category: "Identidad Visual",
-    services: "Identidad Visual\nAplicaciones",
-    typeOfProject: "Proyecto Universitario",
-    desc: "CHEFF es una marca ficticia creada en el marco de un proyecto universitario. El concepto se centra en la entrega a domicilio de bocadillos ecológicos, combinando la sostenibilidad, la comodidad y una imagen de marca contemporánea en una experiencia moderna de entrega de comida a domicilio.",
-  }, ca: {
-    kind: "Entrepans, Alimentació",
-    category: "Identitat Visual",
-    services: "Identitat Visual\nAplicacions",
-    typeOfProject: "Projecte Universitari",
-    desc: "CHEFF és una marca fictícia creada en el marc d'un projecte universitari. El concepte se centra en el lliurament a domicili d'entrepans ecològics, combinant la sostenibilitat, la comoditat i una imatge de marca contemporània en una experiència moderna de lliurament de menjar a domicili.",
-  } },
-  "embudoox": { es: {
-    kind: "Embudos de Venta",
-    category: "Logotipo",
-    services: "Logotipo",
-    typeOfProject: "Freelance",
-    desc: "EMBUDOOX es una empresa de marketing digital con sede en Andorra, especializada en la estrategia y el desarrollo de embudos de ventas. Su identidad visual y emocional se basa en los conceptos de éxito, rendimiento y eficacia.",
-  }, ca: {
-    kind: "Embuts de Venda",
-    category: "Logotip",
-    services: "Logotip",
-    typeOfProject: "Freelance",
-    desc: "EMBUDOOX és una empresa de màrqueting digital amb seu a Andorra, especialitzada en l'estratègia i el desenvolupament d'embuts de vendes. La seva identitat visual i emocional es basa en els conceptes d'èxit, rendiment i eficàcia.",
-  } },
-  "cmp-spain": { es: {
-    kind: "Pastelería, Alimentario",
-    category: "Logotipo",
-    services: "Logotipo",
-    typeOfProject: "Freelance",
-    desc: "CMP Spain es el nombre del Equipo Nacional de Pastelería de España, que representó a España en el Campeonato de Europa de 2026 y que pronto competirá en el Campeonato del Mundo. La identidad de marca se articula en torno a la abreviatura «ESP», derivada del nombre del país, creando una forma gráfica lineal que evoca la morfología tradicional en capas de un pastel.",
-  }, ca: {
-    kind: "Pastisseria, Alimentació",
-    category: "Logotip",
-    services: "Logotip",
-    typeOfProject: "Freelance",
-    desc: "CMP Spain és el nom de l'Equip Nacional de Pastisseria d'Espanya, que va representar Espanya al Campionat d'Europa del 2026 i que aviat competirà al Campionat del Món. La identitat de marca s'articula al voltant de l'abreviatura «ESP», derivada del nom del país, creant una forma gràfica lineal que evoca la morfologia tradicional en capes d'un pastís.",
-  } },
+  "can-soler": {
+    es: {
+      product: "Identidad Visual, Packaging, Web, Redes Sociales",
+      collaborators: [["Director Creativo", "Jordi Santamaria"], ["Diseñador", "Alberto Soler"], ["Fotografía y Redes", "Niumud"], ["Diseño de Interiores", "David Pablo García"]],
+      desc: "Can Soler lleva más de 50 años haciendo helado y vendiendo turrón. El encargo se basa en una actualización de la marca al completo con la intención de llegar a un público más joven manteniendo la esencia de sus orígenes, tradición y valores. El resultado es una marca versátil y atemporal con la capacidad de comunicarse con los múltiples públicos objetivo de la empresa.",
+    },
+    ca: {
+      product: "Identitat Visual, Packaging, Web, Xarxes Socials",
+      collaborators: [["Director Creatiu", "Jordi Santamaria"], ["Dissenyador", "Alberto Soler"], ["Fotografia i Xarxes Socials", "Niumud"], ["Disseny d'Interiors", "David Pablo García"]],
+      desc: "Can Soler fa més de 50 anys que elabora gelat i ven torró. L'encàrrec es basa en una actualització completa de la marca amb la intenció d'arribar a un públic més jove mantenint l'essència dels seus orígens, la tradició i els valors. El resultat és una marca versàtil i atemporal amb la capacitat de comunicar-se amb els múltiples públics objectiu de l'empresa.",
+    },
+  },
+  "iaia": {
+    es: {
+      product: "Identidad Visual, Packaging",
+      collaborators: [["Director Creativo", "Jordi Santamaria"], ["Diseñador", "Alberto Soler"], ["Fotografía", "Elisabet Encina"]],
+      desc: "IAIA Cheesecake nace durante la pandemia y empieza a producir pasteles de queso con el nombre de «Iaia Artesana». El encargo consiste en un cambio de dirección y de foco de la marca, con una doble intención: por un lado, salir del estigma y de la sensación nostálgica que transmite la palabra «abuela»; por otro, crear un modelo de negocio muy concreto, la venta de cheesecakes en B2B y B2C. El resultado es una marca con un concepto visual basado en la simplicidad extrema, la pureza y la atemporalidad, con una fuerte influencia del minimalismo japonés.",
+    },
+    ca: {
+      product: "Identitat Visual, Packaging",
+      collaborators: [["Director Creatiu", "Jordi Santamaria"], ["Dissenyador", "Alberto Soler"], ["Fotografia", "Elisabet Encina"]],
+      desc: "IAIA Cheesecake neix durant la pandèmia i comença a produir pastissos de formatge amb el nom d'«Iaia Artesana». L'encàrrec consisteix en un canvi de direcció i de focus de la marca, amb una doble intenció: d'una banda, sortir de l'estigma i de la sensació nostàlgica que transmet la paraula «iaia»; de l'altra, crear un model de negoci molt concret, la venda de cheesecakes en B2B i B2C. El resultat és una marca amb un concepte visual basat en la simplicitat extrema, la puresa i l'atemporalitat, amb una forta influència del minimalisme japonès.",
+    },
+  },
+  "saint-louis": {
+    es: {
+      product: "Dirección Creativa, Identidad Visual",
+      collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
+      desc: "«Saint Louis» es mi proyecto de final de carrera desarrollado en la universidad. El proyecto explora la investigación heráldica a través de un enfoque contemporáneo y minimalista, reinterpretando el simbolismo tradicional dentro de un lenguaje visual moderno.\n\nEl concepto que subyace al proyecto se basa en una sencilla pregunta: si un monarca medieval viviera hoy en día, ¿cómo serían su imagen, su comunicación visual y su marca personal?\n\nLa identidad se inspira en Luis IX de Francia, también conocido como San Luis, un monarca recordado por su humildad, devoción y fuerte vínculo con la fe católica.\n\nEl resultado es un sistema de identidad visual basada conceptualmente en el lujo silencioso que se divide en tres marcas distintas, cada una diseñada para un propósito específico: el símbolo del logotipo se utiliza para aplicaciones corporativas, el escudo heráldico representa la dimensión simbólica de la marca y la firma se reserva para la autoría y aplicaciones más personales.",
+    },
+    ca: {
+      product: "Direcció Creativa, Identitat Visual",
+      collaborators: [["Director Creatiu i Dissenyador", "Alberto Soler"]],
+      desc: "«Saint Louis» és el meu projecte de final de grau, desenvolupat a la universitat. El projecte explora la recerca heràldica a través d'un enfocament contemporani i minimalista, reinterpretant el simbolisme tradicional dins d'un llenguatge visual modern.\n\nEl concepte que hi ha darrere del projecte es basa en una pregunta senzilla: si un monarca medieval visqués avui dia, com serien la seva imatge, la seva comunicació visual i la seva marca personal?\n\nLa identitat s'inspira en Lluís IX de França, també conegut com a Sant Lluís, un monarca recordat per la seva humilitat, devoció i fort vincle amb la fe catòlica.\n\nEl resultat és un sistema d'identitat visual basat conceptualment en el luxe silenciós que es divideix en tres marques diferents, cadascuna dissenyada per a un propòsit específic: el símbol del logotip s'utilitza per a aplicacions corporatives, l'escut heràldic representa la dimensió simbòlica de la marca i la signatura es reserva per a l'autoria i aplicacions més personals.",
+    },
+  },
+  "creative4funnel": {
+    es: {
+      product: "Dirección Creativa, Identidad Visual",
+      collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
+      desc: "El reto de Andorra Creator Studio era convertir el proyecto de Marc Ramos basado en el desarrollo de embudos de ventas y la organización de eventos a medida para emprendedores del sector de los productos informativos y creadores online, en una marca real y fácil de identificar. Inicialmente la identidad visual y su construcción basa el concepto visual en un entorno tecnológico y moderno, dando como resultado una imagen llamativa y versátil gracias a la capacidad de adaptación del isotipo de marca y el carácter de su paleta cromática, esta imagen es identificable como CREATIVE4FUNNEL o Andorra Creator Studio.",
+    },
+    ca: {
+      product: "Direcció Creativa, Identitat Visual",
+      collaborators: [["Director Creatiu i Dissenyador", "Alberto Soler"]],
+      desc: "El repte d'Andorra Creator Studio era convertir el projecte de Marc Ramos, basat en el desenvolupament d'embuts de vendes i l'organització d'esdeveniments a mida per a emprenedors del sector dels infoproductes i creadors en línia, en una marca real i fàcil d'identificar. Inicialment, la identitat visual i la seva construcció basen el concepte visual en un entorn tecnològic i modern, i donen com a resultat una imatge cridanera i versàtil gràcies a la capacitat d'adaptació de l'isotip de marca i al caràcter de la seva paleta cromàtica. Aquesta imatge és identificable com a CREATIVE4FUNNEL o com a Andorra Creator Studio.",
+    },
+  },
+  "cheff": {
+    es: {
+      product: "Dirección Creativa, Identidad Visual",
+      collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
+      desc: "CHEFF es una marca ficticia creada en el marco de un proyecto universitario. El reto consiste en crear una marca de entrega de bocadillos a domicilio que combine la sostenibilidad, la comodidad y una imagen de marca contemporánea. Durante la construcción y el desarrollo de la identidad visual, se plantea un concepto basado en una comunicación amable, de carácter infantil, con pequeñas ilustraciones como recurso gráfico.",
+    },
+    ca: {
+      product: "Direcció Creativa, Identitat Visual",
+      collaborators: [["Director Creatiu i Dissenyador", "Alberto Soler"]],
+      desc: "CHEFF és una marca fictícia creada en el marc d'un projecte universitari. El repte consisteix a crear una marca de lliurament d'entrepans a domicili que combini la sostenibilitat, la comoditat i una imatge de marca contemporània. Durant la construcció i el desenvolupament de la identitat visual, es planteja un concepte basat en una comunicació amable, de caràcter infantil, amb petites il·lustracions com a recurs gràfic.",
+    },
+  },
+  "embudoox": {
+    es: {
+      product: "Logotipo",
+      collaborators: [["Director Creativo", "Marc Ramos"], ["Diseñador", "Alberto Soler"]],
+      desc: "EMBUDOOX es una empresa de marketing digital con sede en Andorra, especializada en la estrategia y el desarrollo de embudos de ventas. Su identidad visual y emocional se basa en los conceptos de éxito, rendimiento y eficacia. El reto consiste en crear un logotipo disruptivo y con personalidad tecnológica. El resultado es una construcción en la que el infinito forma parte de la estructura, como referencia directa a los valores de la marca y a su atemporalidad.",
+    },
+    ca: {
+      product: "Logotip",
+      collaborators: [["Director Creatiu", "Marc Ramos"], ["Dissenyador", "Alberto Soler"]],
+      desc: "EMBUDOOX és una empresa de màrqueting digital amb seu a Andorra, especialitzada en l'estratègia i el desenvolupament d'embuts de vendes. La seva identitat visual i emocional es basa en els conceptes d'èxit, rendiment i eficàcia. El repte consisteix a crear un logotip disruptiu i amb personalitat tecnològica. El resultat és una construcció en què l'infinit forma part de l'estructura, com a referència directa als valors de la marca i a la seva atemporalitat.",
+    },
+  },
+  "cmp-spain": {
+    es: {
+      name: "Equipo Nacional de Pastelería Española",
+      product: "Logotipo",
+      collaborators: [],
+      desc: "El encargo para el Equipo Nacional de Pastelería Española consiste en crear un logotipo que identifique tanto la nacionalidad del equipo como el sector pastelero. El concepto visual se basa en el minimalismo ilustrado y la línea: a partir de las siglas «ESP», el logotipo construye una estructura que evoca la silueta clásica de un pastel. Además, las tres letras pueden separarse para representar los colores de la bandera española.",
+    },
+    ca: {
+      name: "Equip Nacional de Pastisseria Espanyola",
+      product: "Logotip",
+      collaborators: [],
+      desc: "L'encàrrec per a l'Equip Nacional de Pastisseria Espanyola consisteix a crear un logotip que identifiqui tant la nacionalitat de l'equip com el sector pastisser. El concepte visual es basa en el minimalisme il·lustrat i la línia: a partir de les sigles «ESP», el logotip construeix una estructura que evoca la silueta clàssica d'un pastís. A més, les tres lletres es poden separar per representar els colors de la bandera espanyola.",
+    },
+  },
 };
 
 /* ---------------- Context ------------------------------------------- */

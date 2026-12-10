@@ -952,6 +952,12 @@ body.show-grid .grid-overlay { display: block; }
 }
 .case-details-row .k { font-weight: 400; color: var(--gray-dark); }
 .case-details-row .v { font-weight: 500; white-space: pre-line; color: var(--gray-dark); }
+/* Unlabelled details: the product type, then one line per collaborator. */
+.case-details-product { display: block; font-weight: 500; }
+.case-details-collab { display: block; margin: 0; list-style: none; }
+.case-details-collab li + li { margin-top: 6px; }
+.case-details-collab .role { font-weight: 400; }
+.case-details-collab .person { font-weight: 500; }
 
 .case-media {
   position: relative;
