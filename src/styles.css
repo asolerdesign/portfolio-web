@@ -868,9 +868,10 @@ body.show-grid .grid-overlay { display: block; }
    ========================================================= */
 .case-study { padding: 24px 0 96px; }
 
-/* Layout B: the brand animation sits right under the back bar, above the
+/* Layout B: the brand animation sits right under the back bar (the bar's own
+   28px margin is the gap, same as layout A's gap to the copy), above the
    copy — same footprint as the home shots (hero aspect, 4:3 on phones). */
-.case-hero { margin-block: clamp(24px, 3vw, 40px) clamp(8px, 1.5vw, 24px); }
+.case-hero { margin-bottom: clamp(8px, 1.5vw, 24px); }
 .case-hero-media {
   position: relative;
   width: 100%;
@@ -887,6 +888,32 @@ body.show-grid .grid-overlay { display: block; }
   object-fit: cover;
   display: block;
 }
+/* Layout C: the full-width video that replaces the carousel — same gap above
+   it as the carousel has. */
+.case-hero.case-hero-bottom { margin: var(--grid-gap) 0 0; }
+
+/* Speaker toggle on videos that keep their audio — icon only, no timeline. */
+.case-video-sound {
+  position: absolute;
+  right: clamp(10px, 1.2vw, 16px);
+  bottom: clamp(10px, 1.2vw, 16px);
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--black);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+.case-video-sound:hover { background: rgba(255, 255, 255, 0.95); }
+.case-video-sound:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 @media (max-width: 720px) { .case-study { padding: 16px 0 56px; } }
 
 .case-back {
@@ -977,7 +1004,7 @@ body.show-grid .grid-overlay { display: block; }
 .case-details-collab { display: block; margin: 0; list-style: none; }
 .case-details-collab li + li { margin-top: 6px; }
 .case-details-collab .role { font-weight: 400; }
-.case-details-collab .person { font-weight: 500; }
+.case-details-collab .person { font-weight: 700; }
 
 .case-media {
   position: relative;
