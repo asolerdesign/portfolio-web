@@ -6,12 +6,11 @@ import { useLang } from "./i18n.jsx";
 
 const WORKS = [
 { id: "onami", name: "ONAMI", year: 2026, layout: "C",
-  image: "assets/work/onami-card.webp",
   product: "Creative Direction, Visual Identity, Packaging",
   collaborators: [["Creative Director & Designer", "Alberto Soler"]],
   desc: "ONAMI is a brand specialising in products for cats. The brief was to create the brand from scratch: starting with the naming, moving on to the visual identity and finishing with the packaging of its first product, tofu cat litter. The brief set three conditions: the brand had to be able to grow beyond litter into other pet products, have a premium yet accessible positioning, and convey tranquillity and calm through a minimalist code.\n\nThe concept was born from the association of several ideas. Before moving on to the naming, five brand values were defined, and their initials later gave rise to the name ONAMI. From this association with the number 5 comes a rule that applies across the whole brand universe, with 5 as its axis: grids based on multiples of 5, proportions derived from the number, a maximum of five formats or flavours per product, and a symbol created by multiplying the base shape of the mark by five.\n\nThe result of this conceptual anchoring and storytelling is a restrained, luminous and airy identity that feels carefully crafted without drifting away from everyday use and that, through its delicacy and tone of voice, conveys a sense of calm, cleanliness, love and closeness." },
 { id: "can-soler", name: "Can Soler", year: 2025, layout: "B",
-  image: "assets/work/can-soler-card.jpg",
+  image: "/assets/work/can-soler-card.jpg",
   galleryCount: 8,
   product: "Visual Identity, Packaging, Web, Social Media",
   collaborators: [["Creative Director", "Jordi Santamaria"], ["Designer", "Alberto Soler"], ["Photography & Social Media", "Niumud"], ["Interior Design", "David Pablo García"]],
@@ -156,14 +155,22 @@ const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA, VIDEO_CAN_SOLER];
    B — A plus a full-width brand animation (`top`) under the back bar.
    C — B, with a video (`side`) in place of the main image and a full-width
        video (`bottom`, same footprint as `top`) in place of the carousel. */
+const VIDEO_ONAMI_MESH = { video: "/assets/video/onami-mesh.mp4", poster: "/assets/video/onami-mesh-poster.webp" };
+const VIDEO_ONAMI_SYMBOL = { video: "/assets/video/onami-symbol.mp4", poster: "/assets/video/onami-symbol-poster.webp" };
+
 const CASE_VIDEOS = {
   "can-soler": { top: VIDEO_CAN_SOLER },
   "iaia": { top: VIDEO_IAIA },
   "onami": {
     top: { video: "/assets/video/onami-manifesto.mp4", poster: "/assets/video/onami-manifesto-poster.webp", sound: true },
-    side: { video: "/assets/video/onami-symbol.mp4", poster: "/assets/video/onami-symbol-poster.webp" },
-    bottom: { video: "/assets/video/onami-mesh.mp4", poster: "/assets/video/onami-mesh-poster.webp" }
+    side: VIDEO_ONAMI_SYMBOL,
+    bottom: VIDEO_ONAMI_MESH
   }
+};
+
+/* Work-grid cards that play a (4:5) video instead of a still. */
+const WORK_CARD_VIDEOS = {
+  "onami": VIDEO_ONAMI_SYMBOL
 };
 
 /* Reduced motion drops the fast photo cuts but keeps the videos, which
@@ -426,6 +433,48 @@ function CaseVideo({ frame, label, className, lazy }) {
 
 }
 
+/* Several videos played one after the other in the same slot, looping as a
+   whole (A → B → A …), cross-fading on the shot's usual opacity transition.
+   Only the first one loads with the page; the rest get their source once the
+   first is playing, so they never compete with the initial load. */
+function SequenceVideo({ frames, label, className }) {
+  const refs = React.useRef([]);
+  const [active, setActive] = React.useState(0);
+  const [armed, setArmed] = React.useState(1); // how many videos have a src yet
+
+  React.useEffect(() => {
+    const v = refs.current[active];
+    if (!v) return;
+    v.muted = true;
+    try {v.currentTime = 0;} catch (e) {}
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }, [active, armed]);
+
+  const next = (i) => {
+    if (i !== active) return;
+    setArmed(frames.length);
+    setActive((i + 1) % frames.length);
+  };
+
+  return frames.map((f, i) =>
+  <video
+    key={f.video}
+    ref={(el) => {refs.current[i] = el;}}
+    className={`${className}${i === active ? " is-on" : ""}`}
+    src={i < armed ? f.video : undefined}
+    poster={f.poster}
+    muted
+    playsInline
+    preload="auto"
+    disablePictureInPicture
+    onPlaying={i === 0 ? () => setArmed(frames.length) : undefined}
+    onEnded={() => next(i)}
+    aria-label={i === 0 ? label : undefined}
+    aria-hidden={i === 0 && label ? undefined : true} />
+  );
+}
+
 function HomeShot({ frames, caseId, name: fallbackName, openCase }) {
   const { tp } = useLang();
   const name = projectName(tp, caseId, fallbackName);
@@ -474,7 +523,13 @@ function HomeShot({ frames, caseId, name: fallbackName, openCase }) {
       onKeyDown={(e) => {if (e.key === "Enter" && openCase) openCase(caseId);}}>
 
       <div className="home-shot-media">
-        {shown.map((n, i) => n.video ?
+        {shown.map((n, i) => n.sequence ?
+        <SequenceVideo
+          key="sequence"
+          frames={n.sequence}
+          label={i === 0 ? name : undefined}
+          className="home-shot-img" /> :
+        n.video ?
         <ShotVideo
           key={n.video}
           frame={n}
@@ -581,7 +636,7 @@ function HomeScreen({ setScreen, openCase }) {
           caseId="onami"
           name="ONAMI"
           openCase={openCase}
-          frames={[VIDEO_ONAMI]} />
+          frames={[{ sequence: [VIDEO_ONAMI, VIDEO_ONAMI_MESH] }]} />
 
         <HomeShot
           caseId="can-soler"
@@ -640,13 +695,15 @@ function WorkGrid({ items, openCase, comingSoon }) {
               <p className="work-card-type">{projectType(tp, w.id)}</p>
             </div>
             <div className="work-card-image">
-              <image-slot
+              {WORK_CARD_VIDEOS[w.id] ?
+            <CaseVideo frame={WORK_CARD_VIDEOS[w.id]} className="work-card-video" /> :
+            <image-slot
               id={`work-${w.id}`}
               src={w.image || ""}
               placeholder={t("IMG.work_card", { name: tp(w, "name") })}
               shape="rect"
               fit="cover">
-            </image-slot>
+            </image-slot>}
             </div>
           </article>
         )}
@@ -833,7 +890,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
         <div className="case-media">
           {videos.side ?
-          <CaseVideo key={w.id} frame={videos.side} label={name} className="case-media-img" /> :
+          <CaseVideo key={w.id} frame={videos.side} label={name} className="case-media-img case-media-video" /> :
           w.image ?
           <img src={w.image} alt={name} className="case-media-img" /> :
 
@@ -886,7 +943,7 @@ function AboutScreen({ setScreen }) {
           <div className="about-portrait bw-photo-bg">
             <image-slot
               id="about-portrait"
-              src="assets/about-placeholder.svg"
+              src="/assets/about-placeholder.svg"
               placeholder={t("IMG.about")}
               shape="rect"
               fit="cover">
