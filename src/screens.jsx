@@ -5,13 +5,13 @@ import { I, Breadcrumbs, ContactForm } from "./components.jsx";
 import { useLang } from "./i18n.jsx";
 
 const WORKS = [
-{ id: "can-soler", name: "Can Soler", year: 2025,
+{ id: "can-soler", name: "Can Soler", year: 2025, layout: "B",
   image: "assets/work/can-soler-card.jpg",
   galleryCount: 8,
   product: "Visual Identity, Packaging, Web, Social Media",
   collaborators: [["Creative Director", "Jordi Santamaria"], ["Designer", "Alberto Soler"], ["Photography & Social Media", "Niumud"], ["Interior Design", "David Pablo García"]],
   desc: "Can Soler has been making ice cream and selling nougat for more than 50 years. The brief was a complete brand refresh, aimed at reaching a younger audience while keeping the essence of its origins, tradition and values. The result is a versatile, timeless brand able to speak to the company's many target audiences." },
-{ id: "iaia", name: "IAIA Cheesecake", year: 2025,
+{ id: "iaia", name: "IAIA Cheesecake", year: 2025, layout: "B",
   product: "Visual Identity, Packaging",
   collaborators: [["Creative Director", "Jordi Santamaria"], ["Designer", "Alberto Soler"], ["Photography", "Elisabet Encina"]],
   desc: "IAIA Cheesecake was born during the pandemic, baking cheesecakes under the name “Iaia Artesana”. The brief was a change of direction and focus for the brand, with a twofold aim: on the one hand, to leave behind the stigma and the nostalgic feel carried by the word “iaia” (grandma); on the other, to build a very specific business model, selling cheesecakes both B2B and B2C. The result is a brand whose visual concept is built on extreme simplicity, purity and timelessness, strongly influenced by Japanese minimalism." },
@@ -32,13 +32,13 @@ const WORKS = [
   desc: "CHEFF is a fictional brand created as part of a university project. The challenge was to create a sandwich delivery brand that combines sustainability, convenience and a contemporary brand image. While building and developing the visual identity, the concept that emerged was based on friendly, childlike communication, using small illustrations as a graphic device." },
 { id: "embudoox", name: "Embudoox", year: 2023,
   galleryCount: 2,
-  product: "Logo",
+  product: "Brandmark",
   collaborators: [["Creative Director", "Marc Ramos"], ["Designer", "Alberto Soler"]],
   desc: "EMBUDOOX is a digital marketing company based in Andorra, specialising in sales funnel strategy and development. Its visual and emotional identity is built around the concepts of success, performance and effectiveness. The challenge was to create a disruptive logo with a technological personality. The result is a construction in which infinity is part of the structure, a direct reference to the brand's values and its timelessness." },
 { id: "cmp-spain", name: "Spanish National Pastry Team", year: 2024,
   galleryCount: 1,
-  product: "Logo",
-  collaborators: [],
+  product: "Brandmark",
+  collaborators: [["Creative Director & Designer", "Alberto Soler"]],
   desc: "The brief for the Spanish National Pastry Team was to create a logo that identifies both the team's nationality and the world of pastry. The visual concept is based on illustrated minimalism and line: starting from the letters “ESP”, the logo builds a structure that evokes the classic silhouette of a cake. The three letters can also be separated to represent the colours of the Spanish flag." }];
 
 
@@ -145,6 +145,14 @@ const VIDEO_CAN_SOLER = {
   poster: "/assets/video/cansoler-logo-llena-desktop-poster.webp"
 };
 const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA, VIDEO_CAN_SOLER];
+
+/* Case-study layouts: "A" (default) is copy + main image; "B" (layout: "B"
+   on the WORKS entry) opens with the brand animation from the home, full
+   width, above everything else on the page. */
+const CASE_HERO_VIDEO = {
+  "can-soler": VIDEO_CAN_SOLER,
+  "iaia": VIDEO_IAIA
+};
 
 /* Reduced motion drops the fast photo cuts but keeps the videos, which
    simply take turns. */
@@ -677,6 +685,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
   const name = tp(w, "name");
   const collaborators = tp(w, "collaborators") || [];
+  const heroVideo = w.layout === "B" ? CASE_HERO_VIDEO[w.id] : null;
 
   return (
     <section className="case-study">
@@ -690,6 +699,14 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
         </div>
       </div>
 
+      {heroVideo ?
+      <div className="container case-hero">
+          <div className="case-hero-media">
+            {/* keyed by project so stepping Can Soler ⇄ IAIA restarts playback */}
+            <ShotVideo key={w.id} frame={heroVideo} label={name} className="case-hero-video" />
+          </div>
+        </div> :
+      null}
       <div className="container case-layout">
         <div className="case-text">
           <h1 className="case-title">
@@ -706,7 +723,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
             <ul className="case-details-row case-details-collab">
                 {collaborators.map(([role, person]) =>
               <li key={role + person}>
-                    <span className="role">{role}</span> — <span className="person">{person}</span>
+                    <span className="role">{role}:</span> <span className="person">{person}</span>
                   </li>
               )}
               </ul> :
