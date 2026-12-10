@@ -5,53 +5,54 @@ import { I, Breadcrumbs, ContactForm } from "./components.jsx";
 import { useLang } from "./i18n.jsx";
 
 const WORKS = [
-{ id: "can-soler", name: "Can Soler", kind: "Ice Cream & Nougat, Alimentary", year: 2025,
+{ id: "can-soler", name: "Can Soler", year: 2025,
   image: "assets/work/can-soler-card.jpg",
   galleryCount: 8,
-  category: "Branding, Packaging, Visual Communication",
-  services: "Brand Strategy\nVisual Identity\nApplications",
-  desc: "Can Soler has been one of Badalona's most iconic ice cream parlours since 1969, delighting generations with handcrafted ice creams and traditional nougat. As a seasonal business, their work revolves around two key moments of the year: the summer season and the Christmas campaign.\n\nThe brand is led by Albert Soler, who was awarded the title of Spanish Ice Cream Champion in 2019. More than just an ice cream shop, Can Soler represents family tradition, craftsmanship, and a commitment to classic methods that have been carefully refined and elevated over the years." },
-{ id: "iaia", name: "IAIA", kind: "Cheesecake, Alimentary", year: 2025,
-  category: "Branding, Packaging, Visual Communication",
-  services: "Visual Identity\nBrand Strategy\nApplications",
-  desc: "IAIA was born in Cerdanyola del Vallès during the pandemic. What started as a simple hobby — baking cheesecakes at home — soon became something much bigger when Albert Toà realised its potential beyond the kitchen. Together with his family, he transformed that passion into IAIA.\n\nToday, the brand has become known for its signature cheesecakes and its strong presence at food markets and gastronomic festivals, where it continues to build a loyal following through quality, craftsmanship, and a distinctive identity." },
-{ id: "saint-louis", name: "Saint Louis", kind: "Quiet Luxury Brand", year: 2024,
+  product: "Visual Identity, Packaging, Web, Social Media",
+  collaborators: [["Creative Director", "Jordi Santamaria"], ["Designer", "Alberto Soler"], ["Photography & Social Media", "Niumud"], ["Interior Design", "David Pablo García"]],
+  desc: "Can Soler has been making ice cream and selling nougat for more than 50 years. The brief was a complete brand refresh, aimed at reaching a younger audience while keeping the essence of its origins, tradition and values. The result is a versatile, timeless brand able to speak to the company's many target audiences." },
+{ id: "iaia", name: "IAIA Cheesecake", year: 2025,
+  product: "Visual Identity, Packaging",
+  collaborators: [["Creative Director", "Jordi Santamaria"], ["Designer", "Alberto Soler"], ["Photography", "Elisabet Encina"]],
+  desc: "IAIA Cheesecake was born during the pandemic, baking cheesecakes under the name “Iaia Artesana”. The brief was a change of direction and focus for the brand, with a twofold aim: on the one hand, to leave behind the stigma and the nostalgic feel carried by the word “iaia” (grandma); on the other, to build a very specific business model, selling cheesecakes both B2B and B2C. The result is a brand whose visual concept is built on extreme simplicity, purity and timelessness, strongly influenced by Japanese minimalism." },
+{ id: "saint-louis", name: "Saint Louis", year: 2024,
   galleryCount: 6,
-  typeOfProject: "Final Degree Project",
-  category: "Branding, Visual Identity",
-  services: "Visual Identity\nBrand Strategy\nApplications",
-  desc: "Saint Louis is my final degree project developed at university. The project explores heraldic research through a contemporary and minimalist approach, reinterpreting traditional symbolism within a modern visual language.\n\nThe concept behind the project is based on a simple question: if a medieval monarch were alive today, what would his image, visual communication, and personal brand look like?\n\nThe identity is inspired by Louis IX of France, also known as Saint Louis — a monarch remembered for his humility, devotion, and strong connection to the Catholic faith, which eventually led to his canonisation.\n\nThe visual identity system is divided into three distinct marks, each designed for a specific purpose: the logo symbol is used for corporate applications, the heraldic shield represents the symbolic dimension of the brand, and the signature is reserved for authorship and more personal applications." },
-{ id: "creative4funnel", name: "Creative4Funnel", titleLines: ["Creative", "4Funnel"], kind: "Digital Marketing", year: 2023,
+  product: "Creative Direction, Visual Identity",
+  collaborators: [["Creative Director & Designer", "Alberto Soler"]],
+  desc: "Saint Louis is my final degree project, developed at university. The project explores heraldic research through a contemporary, minimalist approach, reinterpreting traditional symbolism within a modern visual language.\n\nThe concept behind the project is based on a simple question: if a medieval monarch were alive today, what would his image, visual communication and personal brand look like?\n\nThe identity is inspired by Louis IX of France, also known as Saint Louis, a monarch remembered for his humility, devotion and strong bond with the Catholic faith.\n\nThe result is a visual identity system conceptually rooted in quiet luxury and divided into three distinct marks, each designed for a specific purpose: the logo symbol is used for corporate applications, the heraldic shield represents the symbolic dimension of the brand, and the signature is reserved for authorship and more personal applications." },
+{ id: "creative4funnel", name: "Andorra Creator Studio", year: 2023,
   galleryCount: 2,
-  typeOfProject: "Freelance",
-  category: "Brandmark",
-  services: "Naming\nBrandmark",
-  desc: "CREATIVE4FUNNEL is a digital marketing studio based in Andorra, founded and led by Marc Ramos. The studio specialises in digital marketing strategies, sales funnel development, and the production of events tailored for infoproduct entrepreneurs and online creators.\n\nWith a strong focus on growth and audience conversion, CREATIVE4FUNNEL combines strategic thinking, content, and live experiences to help brands strengthen their digital presence and scale their business effectively." },
-{ id: "cheff", name: "Cheff", kind: "Sandwiches, Alimentary", year: 2022,
+  product: "Creative Direction, Visual Identity",
+  collaborators: [["Creative Director & Designer", "Alberto Soler"]],
+  desc: "The challenge for Andorra Creator Studio was to turn Marc Ramos's project — focused on building sales funnels and producing tailor-made events for infoproduct entrepreneurs and online creators — into a real, easily recognisable brand. From the outset, the visual identity and its construction ground the visual concept in a modern, technological environment. The result is a striking, versatile image, thanks to the adaptability of the brand symbol and the character of its colour palette, recognisable as both CREATIVE4FUNNEL and Andorra Creator Studio." },
+{ id: "cheff", name: "Cheff", year: 2021,
   galleryCount: 3,
-  category: "Visual Identity",
-  typeOfProject: "University Project",
-  services: "Visual Identity\nApplications",
-  desc: "CHEFF is a fictional brand created as part of a university project. The concept focuses on eco-friendly sandwich delivery, combining sustainability, convenience, and contemporary branding into a modern food delivery experience." },
-{ id: "embudoox", name: "Embudoox", kind: "Commercial Funnel", year: 2024,
+  product: "Creative Direction, Visual Identity",
+  collaborators: [["Creative Director & Designer", "Alberto Soler"]],
+  desc: "CHEFF is a fictional brand created as part of a university project. The challenge was to create a sandwich delivery brand that combines sustainability, convenience and a contemporary brand image. While building and developing the visual identity, the concept that emerged was based on friendly, childlike communication, using small illustrations as a graphic device." },
+{ id: "embudoox", name: "Embudoox", year: 2023,
   galleryCount: 2,
-  category: "Brandmark",
-  typeOfProject: "Freelance",
-  services: "Brandmark",
-  desc: "EMBUDOOX is a digital marketing company based in Andorra, specializing in sales funnel strategy and development. Its visual and emotional identity is built around the concepts of success, performance, and effectiveness." },
-{ id: "cmp-spain", name: "CMP Spain", kind: "Pastry, Alimentary", year: 2024,
+  product: "Logo",
+  collaborators: [["Creative Director", "Marc Ramos"], ["Designer", "Alberto Soler"]],
+  desc: "EMBUDOOX is a digital marketing company based in Andorra, specialising in sales funnel strategy and development. Its visual and emotional identity is built around the concepts of success, performance and effectiveness. The challenge was to create a disruptive logo with a technological personality. The result is a construction in which infinity is part of the structure, a direct reference to the brand's values and its timelessness." },
+{ id: "cmp-spain", name: "Spanish National Pastry Team", year: 2024,
   galleryCount: 1,
-  category: "Brandmark",
-  typeOfProject: "Freelance",
-  services: "Brandmark",
-  desc: "CMP Spain is the name of the Spanish National Pastry Team, which represented Spain at the 2026 European Championship and will soon compete in the World Championship. The brand identity is built around the abbreviation \"ESP\", derived from the country's name, creating a linear graphic form that evokes the traditional layered morphology of a pastry." }];
+  product: "Logo",
+  collaborators: [],
+  desc: "The brief for the Spanish National Pastry Team was to create a logo that identifies both the team's nationality and the world of pastry. The visual concept is based on illustrated minimalism and line: starting from the letters “ESP”, the logo builds a structure that evokes the classic silhouette of a cake. The three letters can also be separated to represent the colours of the Spanish flag." }];
 
 
-/* Project type line under a project name: the localized category, shown as
-   "Branding · Packaging · Visual Communication". */
+/* Line under a project name (home + work grid): the first item of the
+   localized product type, e.g. "Visual Identity, Packaging" → "Visual Identity". */
 function projectType(tp, id) {
   const w = WORKS.find((x) => x.id === id);
-  return w ? (tp(w, "category") || "").split(/\s*,\s*/).filter(Boolean).join(" · ") : "";
+  return w ? (tp(w, "product") || "").split(/\s*,\s*/)[0] : "";
+}
+
+/* Localized project name (only some projects translate theirs). */
+function projectName(tp, id, fallback) {
+  const w = WORKS.find((x) => x.id === id);
+  return w ? tp(w, "name") : fallback;
 }
 
 /* =====================================================================
@@ -325,8 +326,9 @@ function ShotVideo({ frame, label, className }) {
 
 }
 
-function HomeShot({ frames, caseId, name, openCase }) {
+function HomeShot({ frames, caseId, name: fallbackName, openCase }) {
   const { tp } = useLang();
+  const name = projectName(tp, caseId, fallbackName);
   const [active, setActive] = React.useState(0);
   // Frames after the 1st only ever show on hover, so a touch device — which can
   // never trigger the rotation — is not made to download them. Resolved after
@@ -523,18 +525,18 @@ function WorkGrid({ items, openCase, comingSoon }) {
           onClick={() => openCase(w.id)}
           role="link"
           tabIndex="0"
-          aria-label={w.name}
+          aria-label={tp(w, "name")}
           onKeyDown={(e) => {if (e.key === "Enter") openCase(w.id);}}>
 
             <div className="work-card-caption">
-              <h3 className="work-card-name">{w.name}</h3>
+              <h3 className="work-card-name">{tp(w, "name")}</h3>
               <p className="work-card-type">{projectType(tp, w.id)}</p>
             </div>
             <div className="work-card-image">
               <image-slot
               id={`work-${w.id}`}
               src={w.image || ""}
-              placeholder={t("IMG.work_card", { name: w.name })}
+              placeholder={t("IMG.work_card", { name: tp(w, "name") })}
               shape="rect"
               fit="cover">
             </image-slot>
@@ -544,13 +546,13 @@ function WorkGrid({ items, openCase, comingSoon }) {
 
         {/* Placeholder for an unannounced project: no link, no case study. */}
         {comingSoon ?
-        <article className="work-card work-card-soon" aria-label="Coming soon">
+        <article className="work-card work-card-soon" aria-label={t("WORK.coming_soon")}>
             <div className="work-card-caption" aria-hidden="true">
               <h3 className="work-card-name">&nbsp;</h3>
               <p className="work-card-type">&nbsp;</p>
             </div>
             <div className="work-card-image">
-              <span className="work-card-soon-label">Coming soon</span>
+              <span className="work-card-soon-label">{t("WORK.coming_soon")}</span>
             </div>
           </article> :
         null}
@@ -673,9 +675,8 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
   const prev = idx > 0 ? WORKS[idx - 1] : null;
   const next = idx < total - 1 ? WORKS[idx + 1] : null;
 
-  // Multi-value details, one per line (localized)
-  const services = (tp(w, "services") || "").split("\n").filter(Boolean);
-  const industry = (tp(w, "kind") || "").split(/\s*,\s*/).filter(Boolean);
+  const name = tp(w, "name");
+  const collaborators = tp(w, "collaborators") || [];
 
   return (
     <section className="case-study">
@@ -692,11 +693,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
       <div className="container case-layout">
         <div className="case-text">
           <h1 className="case-title">
-            {w.titleLines ?
-            w.titleLines.map((line, i) =>
-            <React.Fragment key={i}>{i > 0 ? <br /> : null}{line}</React.Fragment>
-            ) :
-            w.name}
+            {name}
           </h1>
           {(tp(w, "desc") || "").split("\n\n").map((para, i) =>
           <p className="case-lede" key={i}>{para}</p>
@@ -704,19 +701,26 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
           <div className="case-section case-details-block">
             <div className="case-section-head">{t("CASE.details_head")}</div>
-            <div className="case-details-row"><span className="k">{t("CASE.k_services")}</span><span className="v">{services.join("\n")}</span></div>
-            <div className="case-details-row"><span className="k">{t("CASE.k_industry")}</span><span className="v">{industry.join("\n")}</span></div>
-            <div className="case-details-row"><span className="k">{t("CASE.k_type")}</span><span className="v">{tp(w, "typeOfProject") || t("CASE.type_default")}</span></div>
+            <div className="case-details-row case-details-product">{tp(w, "product")}</div>
+            {collaborators.length ?
+            <ul className="case-details-row case-details-collab">
+                {collaborators.map(([role, person]) =>
+              <li key={role + person}>
+                    <span className="role">{role}</span> — <span className="person">{person}</span>
+                  </li>
+              )}
+              </ul> :
+            null}
           </div>
         </div>
 
         <div className="case-media">
           {w.image ?
-          <img src={w.image} alt={w.name} className="case-media-img" /> :
+          <img src={w.image} alt={name} className="case-media-img" /> :
 
           <image-slot
             id={`case-main-${w.id}`}
-            placeholder={t("IMG.case_main", { name: w.name })}
+            placeholder={t("IMG.case_main", { name })}
             shape="rect"
             fit="cover">
           </image-slot>
@@ -724,17 +728,17 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
         </div>
       </div>
 
-      <CaseGallery caseId={w.id} caseName={w.name} count={w.galleryCount || 4} />
+      <CaseGallery caseId={w.id} caseName={name} count={w.galleryCount || 4} />
 
       <div className="container case-nav">
         {prev ? (
           <button className="case-nav-side" onClick={() => stepCase(prev.id)}>
-            <span className="case-nav-name">← {prev.name}</span>
+            <span className="case-nav-name">← {tp(prev, "name")}</span>
           </button>
         ) : null}
         {next ? (
           <button className="case-nav-side right" onClick={() => stepCase(next.id)}>
-            <span className="case-nav-name">{next.name} →</span>
+            <span className="case-nav-name">{tp(next, "name")} →</span>
           </button>
         ) : null}
       </div>
