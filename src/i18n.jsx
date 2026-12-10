@@ -399,7 +399,7 @@ export const PROJECT_I18N = {
     es: {
       product: "Dirección Creativa, Identidad Visual",
       collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
-      desc: "«Saint Louis» es mi proyecto de final de carrera desarrollado en la universidad. El proyecto explora la investigación heráldica a través de un enfoque contemporáneo y minimalista, reinterpretando el simbolismo tradicional dentro de un lenguaje visual moderno.\n\nEl concepto que subyace al proyecto se basa en una sencilla pregunta: si un monarca medieval viviera hoy en día, ¿cómo serían su imagen, su comunicación visual y su marca personal?\n\nLa identidad se inspira en Luis IX de Francia, también conocido como San Luis, un monarca recordado por su humildad, devoción y fuerte vínculo con la fe católica.\n\nEl resultado es un sistema de identidad visual basada conceptualmente en el lujo silencioso que se divide en tres marcas distintas, cada una diseñada para un propósito específico: el símbolo del logotipo se utiliza para aplicaciones corporativas, el escudo heráldico representa la dimensión simbólica de la marca y la firma se reserva para la autoría y aplicaciones más personales.",
+      desc: "«Saint Louis» es mi proyecto de final de carrera desarrollado en la universidad. El proyecto explora la investigación heráldica a través de un enfoque contemporáneo y minimalista, reinterpretando el simbolismo tradicional dentro de un lenguaje visual moderno.\n\nEl concepto que subyace al proyecto se basa en una sencilla pregunta: si un monarca medieval viviera hoy en día, ¿cómo serían su imagen, su comunicación visual y su marca personal?\n\nLa identidad se inspira en Luis IX de Francia, también conocido como San Luis, un monarca recordado por su humildad, devoción y fuerte vínculo con la fe católica.\n\nEl resultado es un sistema de identidad visual basado conceptualmente en el lujo silencioso que se divide en tres marcas distintas, cada una diseñada para un propósito específico: el símbolo del logotipo se utiliza para aplicaciones corporativas, el escudo heráldico representa la dimensión simbólica de la marca y la firma se reserva para la autoría y aplicaciones más personales.",
     },
     ca: {
       product: "Direcció Creativa, Identitat Visual",
@@ -411,7 +411,7 @@ export const PROJECT_I18N = {
     es: {
       product: "Dirección Creativa, Identidad Visual",
       collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
-      desc: "El reto de Andorra Creator Studio era convertir el proyecto de Marc Ramos basado en el desarrollo de embudos de ventas y la organización de eventos a medida para emprendedores del sector de los productos informativos y creadores online, en una marca real y fácil de identificar. Inicialmente la identidad visual y su construcción basa el concepto visual en un entorno tecnológico y moderno, dando como resultado una imagen llamativa y versátil gracias a la capacidad de adaptación del isotipo de marca y el carácter de su paleta cromática, esta imagen es identificable como CREATIVE4FUNNEL o Andorra Creator Studio.",
+      desc: "El reto de Andorra Creator Studio era convertir el proyecto de Marc Ramos basado en el desarrollo de embudos de ventas y la organización de eventos a medida para emprendedores del sector de los productos informativos y creadores online, en una marca real y fácil de identificar. Inicialmente la identidad visual y su construcción basa el concepto visual en un entorno tecnológico y moderno, dando como resultado una imagen llamativa y versátil gracias a la capacidad de adaptación del isotipo de marca y el carácter de su paleta cromática. Esta imagen es identificable como CREATIVE4FUNNEL o Andorra Creator Studio.",
     },
     ca: {
       product: "Direcció Creativa, Identitat Visual",
@@ -447,13 +447,13 @@ export const PROJECT_I18N = {
     es: {
       name: "Equipo Nacional de Pastelería Española",
       product: "Logotipo",
-      collaborators: [],
+      collaborators: [["Director Creativo y Diseñador", "Alberto Soler"]],
       desc: "El encargo para el Equipo Nacional de Pastelería Española consiste en crear un logotipo que identifique tanto la nacionalidad del equipo como el sector pastelero. El concepto visual se basa en el minimalismo ilustrado y la línea: a partir de las siglas «ESP», el logotipo construye una estructura que evoca la silueta clásica de un pastel. Además, las tres letras pueden separarse para representar los colores de la bandera española.",
     },
     ca: {
       name: "Equip Nacional de Pastisseria Espanyola",
       product: "Logotip",
-      collaborators: [],
+      collaborators: [["Director Creatiu i Dissenyador", "Alberto Soler"]],
       desc: "L'encàrrec per a l'Equip Nacional de Pastisseria Espanyola consisteix a crear un logotip que identifiqui tant la nacionalitat de l'equip com el sector pastisser. El concepte visual es basa en el minimalisme il·lustrat i la línia: a partir de les sigles «ESP», el logotip construeix una estructura que evoca la silueta clàssica d'un pastís. A més, les tres lletres es poden separar per representar els colors de la bandera espanyola.",
     },
   },

@@ -32,13 +32,13 @@ const WORKS = [
   desc: "CHEFF is a fictional brand created as part of a university project. The challenge was to create a sandwich delivery brand that combines sustainability, convenience and a contemporary brand image. While building and developing the visual identity, the concept that emerged was based on friendly, childlike communication, using small illustrations as a graphic device." },
 { id: "embudoox", name: "Embudoox", year: 2023,
   galleryCount: 2,
-  product: "Logo",
+  product: "Brandmark",
   collaborators: [["Creative Director", "Marc Ramos"], ["Designer", "Alberto Soler"]],
   desc: "EMBUDOOX is a digital marketing company based in Andorra, specialising in sales funnel strategy and development. Its visual and emotional identity is built around the concepts of success, performance and effectiveness. The challenge was to create a disruptive logo with a technological personality. The result is a construction in which infinity is part of the structure, a direct reference to the brand's values and its timelessness." },
 { id: "cmp-spain", name: "Spanish National Pastry Team", year: 2024,
   galleryCount: 1,
-  product: "Logo",
-  collaborators: [],
+  product: "Brandmark",
+  collaborators: [["Creative Director & Designer", "Alberto Soler"]],
   desc: "The brief for the Spanish National Pastry Team was to create a logo that identifies both the team's nationality and the world of pastry. The visual concept is based on illustrated minimalism and line: starting from the letters “ESP”, the logo builds a structure that evokes the classic silhouette of a cake. The three letters can also be separated to represent the colours of the Spanish flag." }];
 
 
@@ -689,14 +689,6 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
   return (
     <section className="case-study">
-      {heroVideo ?
-      <div className="container case-hero">
-          <div className="case-hero-media">
-            {/* keyed by project so stepping Can Soler ⇄ IAIA restarts playback */}
-            <ShotVideo key={w.id} frame={heroVideo} label={name} className="case-hero-video" />
-          </div>
-        </div> :
-      null}
       <div className="container case-back">
         <button className="btn" onClick={() => setScreen("work")}>
           <I.ArrowLeftLg style={{ width: 16, height: 16 }} />
@@ -707,6 +699,14 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
         </div>
       </div>
 
+      {heroVideo ?
+      <div className="container case-hero">
+          <div className="case-hero-media">
+            {/* keyed by project so stepping Can Soler ⇄ IAIA restarts playback */}
+            <ShotVideo key={w.id} frame={heroVideo} label={name} className="case-hero-video" />
+          </div>
+        </div> :
+      null}
       <div className="container case-layout">
         <div className="case-text">
           <h1 className="case-title">
