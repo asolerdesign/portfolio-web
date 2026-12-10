@@ -868,9 +868,10 @@ body.show-grid .grid-overlay { display: block; }
    ========================================================= */
 .case-study { padding: 24px 0 96px; }
 
-/* Layout B: the brand animation sits right under the back bar, above the
+/* Layout B: the brand animation sits right under the back bar (the bar's own
+   28px margin is the gap, same as layout A's gap to the copy), above the
    copy — same footprint as the home shots (hero aspect, 4:3 on phones). */
-.case-hero { margin-block: clamp(24px, 3vw, 40px) clamp(8px, 1.5vw, 24px); }
+.case-hero { margin-bottom: clamp(8px, 1.5vw, 24px); }
 .case-hero-media {
   position: relative;
   width: 100%;
