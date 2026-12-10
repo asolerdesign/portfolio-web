@@ -10,7 +10,7 @@ const WORKS = [
   collaborators: [["Creative Director & Designer", "Alberto Soler"]],
   desc: "ONAMI is a brand specialising in products for cats. The brief was to create the brand from scratch: starting with the naming, moving on to the visual identity and finishing with the packaging of its first product, tofu cat litter. The brief set three conditions: the brand had to be able to grow beyond litter into other pet products, have a premium yet accessible positioning, and convey tranquillity and calm through a minimalist code.\n\nThe concept was born from the association of several ideas. Before moving on to the naming, five brand values were defined, and their initials later gave rise to the name ONAMI. From this association with the number 5 comes a rule that applies across the whole brand universe, with 5 as its axis: grids based on multiples of 5, proportions derived from the number, a maximum of five formats or flavours per product, and a symbol created by multiplying the base shape of the mark by five.\n\nThe result of this conceptual anchoring and storytelling is a restrained, luminous and airy identity that feels carefully crafted without drifting away from everyday use and that, through its delicacy and tone of voice, conveys a sense of calm, cleanliness, love and closeness." },
 { id: "can-soler", name: "Can Soler", year: 2025, layout: "B",
-  image: "assets/work/can-soler-card.jpg",
+  image: "/assets/work/can-soler-card.jpg",
   galleryCount: 8,
   product: "Visual Identity, Packaging, Web, Social Media",
   collaborators: [["Creative Director", "Jordi Santamaria"], ["Designer", "Alberto Soler"], ["Photography & Social Media", "Niumud"], ["Interior Design", "David Pablo García"]],
@@ -943,7 +943,7 @@ function AboutScreen({ setScreen }) {
           <div className="about-portrait bw-photo-bg">
             <image-slot
               id="about-portrait"
-              src="assets/about-placeholder.svg"
+              src="/assets/about-placeholder.svg"
               placeholder={t("IMG.about")}
               shape="rect"
               fit="cover">

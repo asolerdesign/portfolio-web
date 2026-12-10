@@ -71,6 +71,8 @@ const I = {
 function TopNav({ screen, setScreen }) {
   const [open, setOpen] = useState(false);
   const { lang, setLang, t } = useLang();
+  // Close the mobile menu whenever the page changes (incl. browser back).
+  useEffect(() => setOpen(false), [screen]);
   const link = (k, label) =>
   <span
     className={`nav-link ${screen === k ? "active" : ""}`}

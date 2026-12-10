@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { TopNav, Footer } from "./components.jsx";
 import {
-  HomeScreen, WorkScreen, CaseStudy, AboutScreen, ContactScreen,
+  WORKS, HomeScreen, WorkScreen, CaseStudy, AboutScreen, ContactScreen,
   LegalScreen, PrivacyScreen,
 } from "./screens.jsx";
 import {
@@ -33,12 +33,50 @@ function GridOverlay({ cols }) {
   );
 }
 
+/* ---------------- URLs ------------------------------------------------
+   Every page has its own address, pushed onto the browser history, so the
+   back/forward buttons move between pages and any page can be reloaded or
+   linked to: / · /work · /work/<project> · /about · /contact · /legal ·
+   /privacy. Anything else falls back to the home page. (Cloudflare Pages
+   serves index.html for every path — see public/_redirects.) */
+const PATHS = {
+  home: "/", work: "/work", about: "/about", contact: "/contact",
+  legal: "/legal", privacy: "/privacy",
+};
+
+function routeFromPath(pathname) {
+  const p = (pathname || "/").replace(/\/+$/, "") || "/";
+  const m = p.match(/^\/work\/([\w-]+)$/);
+  if (m && WORKS.some((w) => w.id === m[1])) return { screen: "case", caseId: m[1] };
+  const screen = Object.keys(PATHS).find((k) => PATHS[k] === p);
+  return { screen: screen || "home", caseId: null };
+}
+
+const pathFor = (screen, caseId) =>
+  screen === "case" ? `/work/${caseId}` : PATHS[screen] || "/";
+
+const INITIAL_ROUTE = routeFromPath(window.location.pathname);
+
 function App() {
-  const [screen, setScreen] = useState("home");
-  const [caseId, setCaseId] = useState(null);
+  const [screen, setScreen] = useState(INITIAL_ROUTE.screen);
+  const [caseId, setCaseId] = useState(INITIAL_ROUTE.caseId);
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
 
-  const openCase = (id) => { setCaseId(id); setScreen("case"); };
+  // Scroll position to restore once the next page has rendered (browser
+  // back/forward); null means "top of the page".
+  const pendingScroll = React.useRef(null);
+
+  // Moves to a page and records it in the browser history. The page being
+  // left remembers its scroll position, so coming back lands where you were.
+  const navigate = (s, id) => {
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState({ ...(window.history.state || {}), scroll: window.scrollY }, "", pathname + search + hash);
+    window.history.pushState({ scroll: 0 }, "", pathFor(s, id));
+    if (s === "case") setCaseId(id);
+    setScreen(s);
+  };
+
+  const openCase = (id) => navigate("case", id);
 
   // Minimal curtain wipe between pages. It is only ever mounted while a
   // transition runs, so it can never be left stuck over the page, and it
@@ -67,14 +105,42 @@ function App() {
   // the home CTA, a project card. The single exception is the prev/next pair
   // inside a case study, which gets the raw openCase as `stepCase`. Navigating
   // to the page you are already on is a no-op rather than a wipe over nothing.
-  const goScreen = (s) => { if (s !== screen) withCurtain(() => setScreen(s)); };
+  const goScreen = (s) => { if (s !== screen) withCurtain(() => navigate(s)); };
   const goCase = (id) => {
     if (screen === "case" && id === caseId) return;
     withCurtain(() => openCase(id));
   };
 
+  // Normalise the address on first load (unknown paths → "/") and take over
+  // scroll restoration, since the browser can't know when a page is drawn.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const path = pathFor(INITIAL_ROUTE.screen, INITIAL_ROUTE.caseId);
+    if (window.location.pathname !== path) window.history.replaceState(window.history.state, "", path);
+  }, []);
+
+  // Browser back/forward: show the page in the address bar (behind the same
+  // curtain as any other page change) and put the scroll back where it was.
+  const withCurtainRef = React.useRef(withCurtain);
+  withCurtainRef.current = withCurtain;
+  useEffect(() => {
+    const onPop = (e) => {
+      const y = e.state && typeof e.state.scroll === "number" ? e.state.scroll : 0;
+      withCurtainRef.current(() => {
+        const r = routeFromPath(window.location.pathname);
+        pendingScroll.current = y;
+        if (r.caseId) setCaseId(r.caseId);
+        setScreen(r.screen);
+      });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    const y = pendingScroll.current;
+    pendingScroll.current = null;
+    window.scrollTo({ top: y || 0, behavior: "instant" });
   }, [screen, caseId]);
 
   // Apply tweaks to root CSS vars + body class
