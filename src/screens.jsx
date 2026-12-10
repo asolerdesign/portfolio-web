@@ -150,7 +150,9 @@ const VIDEO_CAN_SOLER = {
 };
 const REEL_VIDEOS = [VIDEO_ONAMI, VIDEO_IAIA, VIDEO_CAN_SOLER];
 
-/* Case-study layouts (the `layout` field on a WORKS entry):
+/* Case-study layouts (the `layout` field on a WORKS entry). A video frame can
+   carry `sound: true` (keeps its audio, adds the speaker toggle) and
+   `aspect` (overrides the slot's crop, e.g. "16 / 9").
    A (default) — back bar, copy + main image, image carousel.
    B — A plus a full-width brand animation (`top`) under the back bar.
    C — B, with a video (`side`) in place of the main image and a full-width
@@ -159,8 +161,15 @@ const VIDEO_ONAMI_MESH = { video: "/assets/video/onami-mesh.mp4", poster: "/asse
 const VIDEO_ONAMI_SYMBOL = { video: "/assets/video/onami-symbol.mp4", poster: "/assets/video/onami-symbol-poster.webp" };
 
 const CASE_VIDEOS = {
-  "can-soler": { top: VIDEO_CAN_SOLER },
-  "iaia": { top: VIDEO_IAIA },
+  "can-soler": {
+    // A designed 16:9 composition (type and labels run to the edges), so it
+    // keeps its full frame instead of the hero's 16:7 crop, on phones too.
+    top: { video: "/assets/video/cansoler-sentits.mp4", poster: "/assets/video/cansoler-sentits-poster.webp", sound: true, aspect: "16 / 9" }
+  },
+  "iaia": {
+    // Kinetic type running to the edges: full 16:9 frame, like Can Soler.
+    top: { video: "/assets/video/iaia-burnt-creamy.mp4", poster: "/assets/video/iaia-burnt-creamy-poster.webp", sound: true, aspect: "16 / 9" }
+  },
   "onami": {
     top: { video: "/assets/video/onami-manifesto.mp4", poster: "/assets/video/onami-manifesto-poster.webp", sound: true },
     side: VIDEO_ONAMI_SYMBOL,
@@ -858,7 +867,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
       {videos.top ?
       <div className="container case-hero">
-          <div className="case-hero-media">
+          <div className="case-hero-media" style={videos.top.aspect ? { aspectRatio: videos.top.aspect } : null}>
             {/* keyed by project so stepping between B/C projects restarts playback */}
             <CaseVideo key={w.id} frame={videos.top} label={name} className="case-hero-video" />
           </div>
