@@ -1031,6 +1031,9 @@ body.show-grid .grid-overlay { display: block; }
 }
 @media (max-width: 920px) {
   .case-media-img { aspect-ratio: 4 / 3; }
+  /* Side videos are delivered 4:5 and keep that shape on phones too, so a
+     floating subject is never cropped at the edges. */
+  .case-media-img.case-media-video { aspect-ratio: 4 / 5; }
 }
 
 /* extra image carousel — drop-zone slots that scroll horizontally */

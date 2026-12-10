@@ -833,7 +833,7 @@ function CaseStudy({ caseId, setScreen, stepCase }) {
 
         <div className="case-media">
           {videos.side ?
-          <CaseVideo key={w.id} frame={videos.side} label={name} className="case-media-img" /> :
+          <CaseVideo key={w.id} frame={videos.side} label={name} className="case-media-img case-media-video" /> :
           w.image ?
           <img src={w.image} alt={name} className="case-media-img" /> :
 
